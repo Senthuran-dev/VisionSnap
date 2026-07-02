@@ -35,6 +35,7 @@ export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
 
   const onStart = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     e.preventDefault();
+    if (isLoading) return;
     const canvas = canvasRef.current; if (!canvas) return;
     const { x, y } = getXY(e, canvas);
     canvas.getContext('2d')!.beginPath();
@@ -45,7 +46,7 @@ export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
 
   const onMove = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     e.preventDefault();
-    if (!drawingRef.current) return;
+    if (!drawingRef.current || isLoading) return;
     const canvas = canvasRef.current; if (!canvas) return;
     const ctx = canvas.getContext('2d')!;
     const { x, y } = getXY(e, canvas);
@@ -62,35 +63,31 @@ export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
   };
 
   return (
-    <div className='flex flex-col gap-4'>
-      <div className='relative rounded-xl overflow-hidden border border-slate-200'>
-        <canvas ref={canvasRef} width={280} height={280}
-          className='w-full touch-none cursor-crosshair block bg-white'
-          onMouseDown={onStart} onMouseMove={onMove}
-          onMouseUp={onEnd}    onMouseLeave={onEnd}
-          onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}
-        />
-        {!hasDrawn && (
-          <div className='absolute inset-0 flex items-center justify-center pointer-events-none'>
-            <span className='text-7xl font-bold text-slate-100 select-none'>0–9</span>
+    <div className="flex flex-col gap-md h-full">
+      <div className="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col flex-grow">
+        <div className="p-4 border-b border-surface-variant flex justify-between items-center bg-surface-container-lowest">
+          <h2 className="font-headline-md text-body-lg font-semibold">Draw your digit</h2>
+          <button onClick={clear} disabled={isLoading} className="text-on-surface-variant hover:text-error transition-colors flex items-center gap-1 font-label-sm text-label-sm disabled:opacity-50">
+            <span className="material-symbols-outlined text-sm">delete</span> Clear
+          </button>
+        </div>
+        <div className="p-lg flex-grow flex flex-col items-center justify-center bg-surface-container-low">
+          {/* Canvas Area */}
+          <div className="w-full max-w-[380px] aspect-square bg-[#FAFAFA] border-2 border-dashed border-outline-variant rounded-lg relative flex items-center justify-center group hover:border-secondary-container transition-colors cursor-crosshair shadow-inner overflow-hidden">
+            {!hasDrawn && <span className="text-[120px] font-bold text-surface-variant/50 select-none absolute pointer-events-none">0-9</span>}
+            <canvas ref={canvasRef} width={280} height={280}
+              className="w-full h-full touch-none block"
+              onMouseDown={onStart} onMouseMove={onMove}
+              onMouseUp={onEnd} onMouseLeave={onEnd}
+              onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}
+            />
           </div>
-        )}
+        </div>
       </div>
-      <div className='flex gap-3'>
-        <button onClick={clear} disabled={isLoading}
-          className='px-4 py-2.5 border border-slate-300 rounded-lg text-slate-600
-                     text-sm font-medium hover:bg-slate-50 disabled:opacity-40'>
-          Clear
-        </button>
-        <button onClick={predict} disabled={!hasDrawn || isLoading}
-          className='flex-1 py-2.5 bg-sky-500 text-white rounded-lg text-sm font-semibold
-                     hover:bg-sky-600 disabled:opacity-40 disabled:cursor-not-allowed'>
-          {isLoading ? 'Classifying...' : 'Classify Digit →'}
-        </button>
-      </div>
-      <p className='text-xs text-slate-400 text-center'>
-        Draw large and centred · use bold strokes
-      </p>
+      <button onClick={predict} disabled={!hasDrawn || isLoading} className="w-full py-4 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-[#20a8f4] transition-colors shadow-sm group disabled:opacity-50 disabled:cursor-not-allowed">
+        {isLoading ? 'Classifying...' : 'Classify Digit'}
+        {!isLoading && <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>}
+      </button>
     </div>
   );
 };

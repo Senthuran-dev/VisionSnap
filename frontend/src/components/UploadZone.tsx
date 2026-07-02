@@ -18,26 +18,20 @@ export const UploadZone = ({ onFile, isLoading }: Props) => {
 
   return (
     <div {...getRootProps()}
-      className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-all duration-200 ${
+      className={`w-full border-2 border-dashed rounded-xl p-xl flex flex-col items-center justify-center min-h-[400px] transition-colors cursor-pointer shadow-sm ${
         isDragActive
-          ? 'border-indigo-500 bg-indigo-50'
-          : 'border-slate-300 hover:border-indigo-400 hover:bg-slate-50'
+          ? 'border-primary bg-primary-fixed'
+          : 'border-primary/40 bg-surface-container-lowest hover:bg-primary-fixed/20'
       } ${isLoading ? 'opacity-50 pointer-events-none' : ''}`}>
       <input {...getInputProps()} />
-      <div className='w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4'>
-        <svg className='w-8 h-8 text-indigo-500' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={1.5}
-            d='M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5
-               m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5' />
-        </svg>
+      <span className="material-symbols-outlined text-[48px] text-primary mb-md">cloud_upload</span>
+      <h3 className="font-headline-md text-on-surface mb-xs text-center">
+        {isDragActive ? 'Drop it here!' : 'Drag & Drop Image Here'}
+      </h3>
+      <p className="font-body-sm text-on-surface-variant mb-md text-center">Supports JPG, PNG, WebP (Max 10MB)</p>
+      <div className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-surface-tint transition-colors shadow-sm pointer-events-none">
+        Browse Files
       </div>
-      <p className='text-lg font-semibold text-slate-700 mb-1'>
-        {isDragActive ? 'Drop it here!' : 'Drop your image here'}
-      </p>
-      <p className='text-sm text-slate-400 mb-5'>or click to browse files</p>
-      <span className='px-3 py-1.5 bg-slate-100 text-slate-400 text-xs rounded-full'>
-        JPG · PNG · WEBP · Max 10MB
-      </span>
     </div>
   );
 };

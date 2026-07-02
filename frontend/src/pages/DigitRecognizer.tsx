@@ -20,67 +20,94 @@ export const DigitRecognizer = () => {
   const reset = () => { setResult(null); setError(null); };
 
   return (
-    <div className='max-w-5xl mx-auto px-4 py-8'>
-      <p className='text-sm text-slate-400 mb-6'>
-        <Link to='/' className='hover:text-sky-500'>Home</Link> / Digit Recognizer
-      </p>
-      <div className='inline-flex items-center bg-white border border-slate-200
-           rounded-lg p-1 gap-1 mb-6'>
-        <Link to='/catdog' className='px-4 py-1.5 text-slate-400 rounded-md text-sm
-             font-medium hover:bg-slate-50'>
-          🐾 Cat vs Dog
-        </Link>
-        <span className='px-4 py-1.5 bg-sky-50 border border-sky-200 text-sky-600
-             rounded-md text-sm font-medium'>
-          ✏️ Digit Recognizer
-        </span>
+    <main className="flex-grow pt-[96px] pb-[80px] max-w-container-max mx-auto px-gutter w-full">
+      {/* Breadcrumbs */}
+      <nav className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-md">
+        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+        <span className="material-symbols-outlined text-sm">chevron_right</span>
+        <span className="text-on-surface-variant">Classify</span>
+        <span className="material-symbols-outlined text-sm">chevron_right</span>
+        <span className="text-on-surface font-medium">Digit Recognizer</span>
+      </nav>
+
+      {/* Page Header & Mode Switcher */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+        <div>
+          <h1 className="font-headline-lg text-headline-lg mb-xs">Digit Recognizer</h1>
+          <p className="text-on-surface-variant font-body-md text-body-md">Identify handwritten numbers using our custom CNN model.</p>
+        </div>
+        <div className="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max">
+          <Link to="/catdog" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[18px]">pets</span> Cat vs Dog
+          </Link>
+          <button className="px-4 py-2 rounded-md bg-secondary-container text-on-secondary-container border border-secondary-container font-label-md text-label-md shadow-sm flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[18px]">draw</span> Digit Recognizer
+          </button>
+        </div>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-        <div className='bg-white rounded-xl border border-slate-200 p-6'>
-          <div className='flex justify-between items-center mb-4'>
-            <h2 className='font-medium text-slate-700 text-sm'>Draw a digit (0–9)</h2>
-            {result && (
-              <button onClick={reset}
-                className='text-xs text-sky-500 font-medium hover:text-sky-700'>
-                Clear result
-              </button>
-            )}
-          </div>
+      {error && (
+        <div className="bg-error-container border border-error text-on-error-container rounded-xl p-lg mb-lg font-body-md shadow-sm flex items-center gap-sm">
+          <span className="material-symbols-outlined">error</span>
+          {error}
+        </div>
+      )}
+
+      {/* Sub-tabs */}
+      <div className="flex gap-4 border-b border-surface-variant mb-lg">
+        <button className="px-4 py-3 border-b-2 border-secondary-container text-on-surface font-label-md text-label-md bg-surface rounded-t-lg shadow-sm">Draw</button>
+      </div>
+
+      {/* Two Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+        {/* Left Column: Canvas */}
+        <div className={`lg:col-span-${result ? '5' : '7'} flex flex-col gap-md`}>
           <DrawingCanvas onPredict={handlePredict} isLoading={isLoading} />
         </div>
 
-        <div>
-          {isLoading && (
-            <div className='bg-white rounded-xl border border-slate-200 p-10 flex
-                 flex-col items-center gap-3'>
-              <div className='w-12 h-12 border-4 border-sky-100 border-t-sky-500
-                   rounded-full animate-spin' />
-              <p className='text-slate-400 text-sm'>Recognising digit…</p>
-            </div>
-          )}
-          {result && !isLoading && <DigitResult result={result} onReset={reset} />}
-          {error && (
-            <div className='bg-red-50 border border-red-200 rounded-xl p-5 text-sm text-red-600'>
-              {error}
-            </div>
-          )}
-          {!isLoading && !result && !error && (
-            <div className='bg-white rounded-xl border border-slate-200 p-8 text-center'>
-              <div className='text-4xl mb-3'>✏️</div>
-              <p className='text-slate-500 text-sm mb-4'>
-                Draw a digit and press Classify Digit
-              </p>
-              <ul className='text-xs text-slate-400 text-left bg-slate-50
-                   rounded-lg p-4 space-y-1'>
-                <li>• Draw large and centred</li>
-                <li>• Use bold, thick strokes</li>
-                <li>• Press Clear to start over</li>
-              </ul>
-            </div>
+        {/* Right Column: Info & Examples / Result */}
+        <div className={`lg:col-span-${result ? '7' : '5'} flex flex-col gap-lg`}>
+          {result ? (
+            <DigitResult result={result} onReset={reset} />
+          ) : (
+            <>
+              {/* Tips */}
+              <div className="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg">
+                <h3 className="font-headline-md text-body-lg font-semibold flex items-center gap-2 mb-md text-on-surface">
+                  <span className="material-symbols-outlined text-secondary-container" style={{ fontVariationSettings: "'FILL' 1" }}>lightbulb</span>
+                  Drawing Tips
+                </h3>
+                <ul className="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+                  <li className="flex items-start gap-2">
+                    <span className="text-secondary-container font-bold mt-0.5">•</span>
+                    Draw the digit as large and centered as possible within the canvas.
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-secondary-container font-bold mt-0.5">•</span>
+                    Use a single, continuous stroke where natural (e.g., for 1, 3, 6).
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-secondary-container font-bold mt-0.5">•</span>
+                    Avoid overly complex loops or extreme slant.
+                  </li>
+                </ul>
+              </div>
+
+              {/* Examples */}
+              <div className="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg">
+                <h3 className="font-headline-md text-body-lg font-semibold mb-md text-on-surface">Example Digits</h3>
+                <div className="grid grid-cols-5 gap-2">
+                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
+                    <div key={num} className="aspect-square bg-surface-container-low rounded border border-surface-variant flex items-center justify-center font-display-lg text-display-lg text-on-surface-variant opacity-60">
+                      {num}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };

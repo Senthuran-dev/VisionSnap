@@ -1,76 +1,99 @@
 import { Link } from 'react-router-dom';
 
-export const Home = () => (
-  <div className='max-w-5xl mx-auto px-4 py-20'>
-    {/* Hero */}
-    <div className='text-center mb-16'>
-      <span className='inline-block bg-indigo-50 text-indigo-600 text-xs font-semibold
-        px-3 py-1.5 rounded-full mb-6 tracking-wider uppercase'>
-        Powered by MobileNetV2 · TensorFlow
-      </span>
-      <h1 className='text-5xl font-bold text-slate-900 mb-4 leading-tight'>
-        AI Image Recognition<br />
-        <span className='text-transparent bg-clip-text bg-gradient-to-r
-          from-indigo-500 to-sky-400'>
-          Made Simple
-        </span>
-      </h1>
-      <p className='text-lg text-slate-500 max-w-xl mx-auto mb-8'>
-        Upload a pet photo or draw a digit — get an instant AI prediction
-        with a confidence score.
-      </p>
-      <div className='flex items-center justify-center gap-3 flex-wrap'>
-        <Link to='/catdog'
-          className='px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium
-                     hover:bg-indigo-700 transition-colors'>
-          Start Classifying →
-        </Link>
-        <Link to='/digit'
-          className='px-6 py-3 border border-indigo-200 text-indigo-600 rounded-lg
-                     font-medium hover:bg-indigo-50 transition-colors'>
-          Try Digit Recognizer
-        </Link>
-      </div>
-    </div>
-
-    {/* Mode cards */}
-    <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12'>
-      {[
-        { to: '/catdog', emoji: '🐾', title: 'Cat vs Dog Detector',
-          desc: 'Upload any pet photo. MobileNetV2 identifies cats and dogs with confidence.',
-          chip: 'MobileNetV2', acc: '~84%', chipColor: 'indigo' },
-        { to: '/digit', emoji: '✏️', title: 'Digit Recognizer',
-          desc: 'Draw a digit (0–9) on the canvas. Custom CNN trained on MNIST predicts instantly.',
-          chip: 'Custom CNN', acc: '~98%', chipColor: 'sky' },
-      ].map(c => (
-        <Link key={c.to} to={c.to}
-          className='bg-white border border-slate-200 rounded-xl p-6
-                     hover:border-indigo-300 hover:shadow-md transition-all'>
-          <div className='text-3xl mb-4'>{c.emoji}</div>
-          <h3 className='text-lg font-semibold text-slate-900 mb-2'>{c.title}</h3>
-          <p className='text-sm text-slate-500 mb-4'>{c.desc}</p>
-          <div className='flex items-center gap-2 text-xs text-slate-400'>
-            <span className={`bg-${c.chipColor}-50 text-${c.chipColor}-600 px-2 py-0.5 rounded`}>
-              {c.chip}
-            </span>
-            <span>{c.acc} accuracy</span>
-          </div>
-        </Link>
-      ))}
-    </div>
-
-    {/* Stats bar */}
-    <div className='bg-indigo-50 rounded-xl p-8 grid grid-cols-3 gap-8 text-center'>
-      {[
-        { val: '98%', lbl: 'MNIST digit accuracy' },
-        { val: '84%', lbl: 'Cat vs Dog accuracy' },
-        { val: '<1s', lbl: 'Average inference time' },
-      ].map(s => (
-        <div key={s.lbl}>
-          <div className='text-3xl font-bold text-indigo-600 mb-1'>{s.val}</div>
-          <div className='text-sm text-slate-500'>{s.lbl}</div>
+export default function Home() {
+  return (
+    <main className="flex-grow pt-[96px] pb-[80px]">
+      {/* Hero Section */}
+      <section className="max-w-container-max mx-auto px-gutter text-center flex flex-col items-center gap-lg">
+        <div className="inline-flex items-center gap-xs bg-primary-fixed text-on-primary-fixed px-sm py-base rounded-full font-label-sm text-label-sm">
+          <span className="material-symbols-outlined text-[16px]">bolt</span>
+          Powered by MobileNetV2 &amp; TensorFlow
         </div>
-      ))}
-    </div>
-  </div>
-);
+        
+        <h1 className="font-display-lg text-display-lg max-w-3xl">
+          AI Image Classification, <br/>
+          <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">Made Simple.</span>
+        </h1>
+        
+        <div className="flex gap-md mt-sm">
+          <Link to="/catdog" className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-surface-tint transition-all">Start Classifying →</Link>
+          <Link to="/about" className="border border-outline-variant text-on-surface px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-all">See How It Works</Link>
+        </div>
+        
+        <div className="flex flex-wrap justify-center gap-lg text-on-surface-variant font-body-sm text-body-sm mt-md">
+          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> 98% accuracy on MNIST digits</span>
+          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> MobileNetV2 transfer learning</span>
+          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> Results in under 1 second</span>
+        </div>
+        
+        {/* Hero Preview Card (Bento Style) */}
+        <div className="mt-xl w-full max-w-4xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col md:flex-row text-left">
+          <div className="md:w-1/2 bg-surface-container p-4">
+            <img alt="Hero Dog" className="w-full h-64 object-cover rounded-lg border border-outline-variant" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1000&auto=format&fit=crop" />
+          </div>
+          <div className="md:w-1/2 p-lg flex flex-col justify-center gap-md">
+            <div className="inline-flex items-center gap-xs bg-secondary-fixed text-on-secondary-fixed px-sm py-base rounded-full font-label-sm text-label-sm w-max">
+              <span className="material-symbols-outlined text-[16px]">task_alt</span> Classification Complete
+            </div>
+            <h3 className="font-headline-lg text-headline-lg">Dog <span className="material-symbols-outlined align-middle">pets</span></h3>
+            <div className="w-full bg-surface-container rounded-full h-2 mt-xs">
+              <div className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style={{ width: '87%' }}></div>
+            </div>
+            <p className="font-body-sm text-body-sm text-on-surface-variant">Confidence Score: 87%</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Mode Selection Section */}
+      <section className="max-w-container-max mx-auto px-gutter mt-xxl py-xl">
+        <div className="text-center mb-xl">
+          <h2 className="font-headline-lg text-headline-lg">What do you want to classify?</h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          {/* Card 1 */}
+          <Link to="/catdog" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
+            <div className="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-md">
+              <span className="material-symbols-outlined text-on-primary-container text-3xl">pets</span>
+            </div>
+            <h3 className="font-headline-md text-headline-md mb-xs">Cat vs Dog Detector</h3>
+            <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Utilizes MobileNetV2 architecture for high-speed, accurate pet identification.</p>
+            <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Cat vs Dog <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+          </Link>
+          
+          {/* Card 2 */}
+          <Link to="/digit" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+            <div className="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+            <div className="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-md">
+              <span className="material-symbols-outlined text-on-secondary-container text-3xl">draw</span>
+            </div>
+            <h3 className="font-headline-md text-headline-md mb-xs">Digit Recognizer</h3>
+            <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on the MNIST dataset for robust handwritten digit parsing.</p>
+            <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Digit Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Accuracy Stats Bar */}
+      <section className="max-w-container-max mx-auto px-gutter mt-lg">
+        <div className="bg-primary-fixed rounded-xl p-lg flex flex-col md:flex-row justify-around items-center gap-md border border-primary-fixed-dim text-center">
+          <div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">98%</div>
+            <div className="font-label-md text-label-md text-on-primary-fixed-variant">MNIST Accuracy</div>
+          </div>
+          <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
+          <div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">84%</div>
+            <div className="font-label-md text-label-md text-on-primary-fixed-variant">Cat/Dog Accuracy</div>
+          </div>
+          <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
+          <div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">&lt;1s</div>
+            <div className="font-label-md text-label-md text-on-primary-fixed-variant">Inference Time</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

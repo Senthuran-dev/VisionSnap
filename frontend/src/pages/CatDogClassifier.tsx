@@ -32,51 +32,70 @@ export const CatDogClassifier = () => {
   };
 
   return (
-    <div className='max-w-5xl mx-auto px-4 py-8'>
-      <p className='text-sm text-slate-400 mb-6'>
-        <Link to='/' className='hover:text-indigo-500'>Home</Link> / Cat vs Dog
-      </p>
-      {/* Mode tabs */}
-      <div className='inline-flex items-center bg-white border border-slate-200
-           rounded-lg p-1 gap-1 mb-6'>
-        <span className='px-4 py-1.5 bg-indigo-50 border border-indigo-200
-             text-indigo-600 rounded-md text-sm font-medium'>
-          🐾 Cat vs Dog
-        </span>
-        <Link to='/digit' className='px-4 py-1.5 text-slate-400 rounded-md text-sm
-             font-medium hover:bg-slate-50'>
-          ✏️ Digit Recognizer
-        </Link>
+    <main className="flex-grow pt-[96px] pb-[80px] max-w-container-max mx-auto px-gutter w-full">
+      {/* Breadcrumbs */}
+      <nav className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mb-md">
+        <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+        <span className="material-symbols-outlined text-sm">chevron_right</span>
+        <span className="text-on-surface-variant">Classify</span>
+        <span className="material-symbols-outlined text-sm">chevron_right</span>
+        <span className="text-on-surface font-medium">Cat vs Dog</span>
+      </nav>
+
+      {/* Page Header & Mode Switcher */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+        <div>
+          <h1 className="font-headline-lg text-headline-lg mb-xs">Cat vs Dog Classifier</h1>
+          <p className="text-on-surface-variant font-body-md text-body-md">Identify pets accurately using our MobileNetV2 model.</p>
+        </div>
+        <div className="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max">
+          <button className="px-4 py-2 rounded-md bg-primary-container text-on-primary-container border border-primary-container font-label-md text-label-md shadow-sm flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[18px]">pets</span> Cat vs Dog
+          </button>
+          <Link to="/digit" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[18px]">draw</span> Digit Recognizer
+          </Link>
+        </div>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-        {/* Left */}
-        <div>
+      {error && (
+        <div className="bg-error-container border border-error text-on-error-container rounded-xl p-lg mb-lg font-body-md shadow-sm flex items-center gap-sm">
+          <span className="material-symbols-outlined">error</span>
+          {error}
+        </div>
+      )}
+
+      {/* Sub-tabs */}
+      <div className="flex gap-4 border-b border-surface-variant mb-lg">
+        <button className="px-4 py-3 border-b-2 border-primary-container text-on-surface font-label-md text-label-md bg-surface rounded-t-lg shadow-sm">Upload Image</button>
+      </div>
+
+      {/* Two Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+        {/* Left Column: Upload */}
+        <div className={`lg:col-span-${result ? '5' : '7'} flex flex-col gap-md`}>
           {preview ? (
-            <div className='bg-white rounded-xl border border-slate-200 overflow-hidden'>
-              <div className='relative'>
-                <img src={preview} alt='Uploaded' className='w-full object-cover max-h-72' />
+            <div className="w-full bg-surface-container-lowest rounded-xl border border-outline-variant p-sm shadow-sm flex flex-col gap-md relative">
+              <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-outline-variant/50 bg-surface-variant">
+                <img src={preview} alt="Uploaded" className="w-full h-full object-cover" />
                 {result && (
-                  <span className='absolute top-3 right-3 bg-white text-emerald-600
-                    text-xs font-medium px-2 py-1 rounded-full border border-emerald-200'>
-                    ✓ Done
-                  </span>
+                  <div className="absolute top-sm right-sm bg-white/95 backdrop-blur shadow-sm text-emerald-600 px-sm py-base rounded-full flex items-center gap-xs border border-emerald-100 font-label-sm">
+                    <span className="material-symbols-outlined text-[16px]">check_circle</span> Done
+                  </div>
                 )}
                 {isLoading && (
-                  <div className='absolute inset-0 bg-white/60 flex items-center justify-center'>
-                    <div className='w-10 h-10 border-4 border-indigo-200 border-t-indigo-600
-                      rounded-full animate-spin' />
+                  <div className="absolute inset-0 bg-surface/60 backdrop-blur-sm flex items-center justify-center">
+                    <div className="w-12 h-12 border-4 border-primary-fixed border-t-primary rounded-full animate-spin" />
                   </div>
                 )}
               </div>
-              <div className='p-4 border-t border-slate-100 flex justify-between'>
-                <button onClick={reset} className='text-sm text-slate-400 hover:text-slate-600'>
-                  ← Change image
+              <div className="flex justify-between items-center px-xs pb-xs">
+                <button onClick={reset} className="text-on-surface-variant px-md py-sm rounded-lg font-label-md hover:bg-surface-container-high transition-colors border border-outline-variant shadow-sm flex items-center gap-xs bg-surface-container-lowest">
+                  <span className="material-symbols-outlined text-[18px]">image</span> Change image
                 </button>
                 {file && result && (
-                  <button onClick={() => run(file)} disabled={isLoading}
-                    className='text-sm text-indigo-500 font-medium hover:text-indigo-700'>
-                    Classify again
+                  <button onClick={() => run(file)} disabled={isLoading} className="text-primary bg-primary-fixed hover:bg-primary-fixed-dim px-md py-sm rounded-lg font-label-md transition-colors flex items-center gap-xs shadow-sm">
+                    <span className="material-symbols-outlined text-[18px]">refresh</span> Classify again
                   </button>
                 )}
               </div>
@@ -86,30 +105,64 @@ export const CatDogClassifier = () => {
           )}
         </div>
 
-        {/* Right */}
-        <div>
-          {isLoading && !result && (
-            <div className='bg-white rounded-xl border border-slate-200 p-10 flex
-                 flex-col items-center gap-3'>
-              <div className='w-12 h-12 border-4 border-indigo-100 border-t-indigo-500
-                   rounded-full animate-spin' />
-              <p className='text-slate-400 text-sm'>Analysing your image…</p>
+        {/* Right Column: Info / Result */}
+        <div className={`lg:col-span-${result ? '7' : '5'} flex flex-col gap-lg`}>
+          {result ? (
+            <CatDogResult result={result} onReset={reset} />
+          ) : isLoading ? (
+            <div className="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col items-center justify-center min-h-[400px]">
+              <div className="w-16 h-16 border-4 border-primary-fixed border-t-primary rounded-full animate-spin mb-md" />
+              <p className="font-body-md text-on-surface-variant">Analyzing your image with MobileNetV2...</p>
             </div>
-          )}
-          {result && <CatDogResult result={result} onReset={reset} />}
-          {error && (
-            <div className='bg-red-50 border border-red-200 rounded-xl p-5 text-sm text-red-600'>
-              {error}
-            </div>
-          )}
-          {!isLoading && !result && !error && (
-            <div className='bg-white rounded-xl border border-slate-200 p-10 text-center'>
-              <div className='text-4xl mb-3'>🐾</div>
-              <p className='text-slate-500 text-sm'>Upload a pet photo to get started</p>
-            </div>
+          ) : (
+            <>
+              {/* How it works card */}
+              <div className="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg">
+                <h3 className="font-headline-md text-body-lg font-semibold flex items-center gap-2 mb-md text-on-surface">
+                  <span className="material-symbols-outlined text-primary-container" style={{ fontVariationSettings: "'FILL' 1" }}>help</span>
+                  How it works
+                </h3>
+                <div className="flex flex-col gap-md">
+                  <div className="flex gap-sm items-start">
+                    <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-label-sm font-bold flex-shrink-0 mt-0.5">1</div>
+                    <p className="font-body-sm text-on-surface">Upload a clear image of a cat or dog.</p>
+                  </div>
+                  <div className="flex gap-sm items-start">
+                    <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-label-sm font-bold flex-shrink-0 mt-0.5">2</div>
+                    <p className="font-body-sm text-on-surface">Our AI preprocesses and analyzes the image in milliseconds.</p>
+                  </div>
+                  <div className="flex gap-sm items-start">
+                    <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-label-sm font-bold flex-shrink-0 mt-0.5">3</div>
+                    <p className="font-body-sm text-on-surface">View the prediction along with a confidence score.</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Model info card */}
+              <div className="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg">
+                <h3 className="font-headline-md text-body-lg font-semibold flex items-center gap-2 mb-md text-on-surface">
+                  <span className="material-symbols-outlined text-primary-container" style={{ fontVariationSettings: "'FILL' 1" }}>info</span>
+                  Model Info
+                </h3>
+                <div className="flex flex-col gap-sm">
+                  <div className="flex justify-between items-center py-xs border-b border-outline-variant">
+                    <span className="font-body-sm text-on-surface-variant">Architecture</span>
+                    <span className="bg-secondary-fixed text-on-secondary-fixed px-sm py-base rounded-full font-label-sm">MobileNetV2</span>
+                  </div>
+                  <div className="flex justify-between items-center py-xs border-b border-outline-variant">
+                    <span className="font-body-sm text-on-surface-variant">Accuracy</span>
+                    <span className="font-body-sm text-on-surface font-medium">84.0%</span>
+                  </div>
+                  <div className="flex justify-between items-center py-xs">
+                    <span className="font-body-sm text-on-surface-variant">Inference Time</span>
+                    <span className="font-body-sm text-on-surface font-medium">&lt;1s</span>
+                  </div>
+                </div>
+              </div>
+            </>
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };

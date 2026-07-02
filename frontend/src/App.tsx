@@ -1,20 +1,22 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Navbar }           from './components/Navbar';
-import { Home }             from './pages/Home';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import Home from './pages/Home';
 import { CatDogClassifier } from './pages/CatDogClassifier';
-import { DigitRecognizer }  from './pages/DigitRecognizer';
+import { DigitRecognizer } from './pages/DigitRecognizer';
+import { About } from './pages/About';
 
 function App() {
   return (
     <BrowserRouter>
       <Navbar />
-      <main className='pt-14 min-h-screen bg-slate-50'>
-        <Routes>
-          <Route path='/'       element={<Home />} />
-          <Route path='/catdog' element={<CatDogClassifier />} />
-          <Route path='/digit'  element={<DigitRecognizer />} />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/catdog' element={<CatDogClassifier />} />
+        <Route path='/digit' element={<DigitRecognizer />} />
+        <Route path='/about' element={<About />} />
+      </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }
