@@ -1,55 +1,55 @@
-# Image_Recognition
+# VisionSnap
 
-## 📌 Project Overview
-This repository contains a comprehensive **Image Recognition Pipeline**. The project demonstrates the evolution of a computer vision system-from basic digit recognition to sophisticated image classification using state-of-the-art architectures.
+VisionSnap is a modern, full-stack computer vision application that allows users to interactively use Deep Learning models from their browser. It features two primary capabilities:
+1. **Digit Recognizer**: A canvas-based drawing tool that classifies handwritten digits in real-time using a Custom CNN.
+2. **Cat vs Dog Classifier**: An image upload tool that classifies pictures using a pre-trained MobileNetV2 architecture.
 
-The pipeline is designed to be a **modular, end-to-end toolkit** for deep learning enthusiasts and computer vision developers. It covers the entire lifecycle of a machine learning project, including:
-- **Multiple Dataset Support**: Seamlessly handles MNIST (digits), CIFAR-10 (objects), and custom image folders (Cats vs Dogs).
-- **Evolutionary Architecture**: Progresses from a basic **Custom CNN** to a modern, pre-trained **MobileNetV2** architecture.
-- **Robust Preprocessing**: Incorporates normalization, resizing, and real-time **data augmentation** to combat overfitting.
-- **Comprehensive Evaluation**: Beyond simple accuracy, the project uses confusion matrices, ROC curves, and detailed classification reports to interpret model decisions.
+## 🏗️ Architecture
+- **Frontend**: A highly responsive, beautifully styled UI built with **React**, **TypeScript**, **Vite**, and **TailwindCSS**.
+- **Backend**: A blazing-fast **FastAPI** server that loads and runs TensorFlow/Keras models and serves predictions via REST API endpoints.
+- **Machine Learning**: Pre-trained deep learning models (`.h5` files) trained on the MNIST and Kaggle Cats vs Dogs datasets.
 
----
+## 🚀 Getting Started
 
-## 🎯 Objectives
-- **Master Image Preprocessing**: Learn how to prepare raw pixel data for neural networks.
-- **Build CNNs from Scratch**: Understand (convolutions), pooling, and dense layers.
-- **Leverage Transfer Learning**: Use pre-trained models to achieve high accuracy with limited data.
-- **Optimize Model Performance**: Use batch normalization, dropout, and augmentation to improve results.
-- **Visualize Deep Learning**: Interpret model training and performance through clear, interactive plots.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (for the frontend)
+- [Python 3.8+](https://www.python.org/) (for the backend)
 
----
+### 1. Run the Backend (FastAPI)
+The backend loads the TensorFlow models and exposes the prediction endpoints.
+```bash
+cd backend
+python -m venv venv
 
-## 🛠 Technologies & Libraries
-- **Python**
-- **TensorFlow / Keras**
-- **OpenCV**
-- **Matplotlib**
-- **scikit-learn**
-- **NumPy**
+# Activate virtual environment
+# Windows:
+.\venv\Scripts\Activate.ps1
+# macOS/Linux:
+source venv/bin/activate
 
----
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8001
+```
+*(See `backend/README.md` for more details)*
 
-## 📂 Dataset
-You can use any of the following datasets:
-- [MNIST](http://yann.lecun.com/exdb/mnist/)
-- [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html)
-- [Cats vs Dogs](https://www.kaggle.com/datasets)
+### 2. Run the Frontend (React/Vite)
+The frontend provides the graphical user interface. Open a new terminal window:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*(See `frontend/README.md` for more details)*
 
-**Dataset Preprocessing Steps:**
-1. Download and load dataset.
-2. Normalize pixel values (0-1 range).
-3. Resize images if necessary.
-4. Visualize sample images using Matplotlib.
-
----
-
-## Model Evaluation Metrics
-- **Accuracy**
-- **Precision**
-- **Recall**
-- **F1-score**
-- **Confusion Matrix**
-- **Loss & Accuracy Curves**
+Open `http://localhost:5173` in your browser and start classifying!
 
 ---
+
+## 🔬 Background (Original Project)
+This repository originated as an educational **Image Recognition Pipeline** demonstrating the evolution of a computer vision system—from basic digit recognition to sophisticated image classification using state-of-the-art architectures. You can find the original Jupyter Notebook (`Image_Recognition.ipynb`) in the root directory.
+
+**Original Objectives:**
+- Master Image Preprocessing
+- Build CNNs from Scratch
+- Leverage Transfer Learning
+- Optimize Model Performance

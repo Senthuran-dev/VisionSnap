@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# VisionSnap Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This directory contains the user interface for the VisionSnap application. It is built with a modern web stack designed for performance and excellent developer experience.
 
-Currently, two official plugins are available:
+## 🛠️ Tech Stack
+- **React 18**: UI Library
+- **TypeScript**: Static typing for robustness
+- **Vite**: Next-generation frontend tooling and bundler
+- **Tailwind CSS**: Utility-first CSS framework for rapid UI styling
+- **React Router Dom**: Client-side routing
+- **Axios**: HTTP client for communicating with the backend API
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Development Setup
 
-## React Compiler
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. **Environment Variables**
+   Ensure you have an `.env` file in this directory that points to the backend API:
+   ```env
+   VITE_API_URL=http://localhost:8001
+   ```
 
-## Expanding the Oxlint configuration
+3. **Start Development Server**
+   ```bash
+   npm run dev
+   ```
+   This will start the Vite dev server, typically accessible at `http://localhost:5173`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 📦 Build for Production
+To build the optimized static files for deployment:
+```bash
+npm run build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The compiled assets will be placed in the `dist/` directory.
