@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Node / React (For Phase 2)
+node_modules/
+dist/
+build/
+.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Temporary files
+.DS_Store
+Thumbs.db
+cat.jpg
+digit.png
+
+# (Note: .h5 files are intentionally not ignored here, 
+# as they are small enough to commit and deploy to Render)
