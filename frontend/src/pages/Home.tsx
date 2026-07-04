@@ -9,23 +9,23 @@ export default function Home() {
           <span className="material-symbols-outlined text-[16px]">bolt</span>
           Powered by MobileNetV2 &amp; TensorFlow
         </div>
-        
+
         <h1 className="font-display-lg text-display-lg max-w-3xl">
-          AI Image Classification, <br/>
+          AI Image Classification, <br />
           <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">Made Simple.</span>
         </h1>
-        
+
         <div className="flex gap-md mt-sm">
           <Link to="/catdog" className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-surface-tint transition-all">Start Classifying →</Link>
           <Link to="/about" className="border border-outline-variant text-on-surface px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-all">See How It Works</Link>
         </div>
-        
+
         <div className="flex flex-wrap justify-center gap-lg text-on-surface-variant font-body-sm text-body-sm mt-md">
-          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> 98% accuracy on MNIST digits</span>
+          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> 97.8% accuracy on MNIST digits</span>
           <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> MobileNetV2 transfer learning</span>
           <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> Results in under 1 second</span>
         </div>
-        
+
         {/* Hero Preview Card (Bento Style) */}
         <div className="mt-xl w-full max-w-4xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col md:flex-row text-left">
           <div className="md:w-1/2 bg-surface-container p-4">
@@ -49,7 +49,7 @@ export default function Home() {
         <div className="text-center mb-xl">
           <h2 className="font-headline-lg text-headline-lg">What do you want to classify?</h2>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
           {/* Card 1 */}
           <Link to="/catdog" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
@@ -61,7 +61,7 @@ export default function Home() {
             <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Utilizes MobileNetV2 architecture for high-speed, accurate pet identification.</p>
             <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Cat vs Dog <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
           </Link>
-          
+
           {/* Card 2 */}
           <Link to="/digit" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
             <div className="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
@@ -79,7 +79,7 @@ export default function Home() {
       <section className="max-w-container-max mx-auto px-gutter mt-lg">
         <div className="bg-primary-fixed rounded-xl p-lg flex flex-col md:flex-row justify-around items-center gap-md border border-primary-fixed-dim text-center">
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">98%</div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">97.8%</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">MNIST Accuracy</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>

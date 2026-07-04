@@ -43,12 +43,11 @@ app.add_middleware(
 
 # ── Preprocessing ────────────────────────────────────────────────
 def preprocess_catdog(image_bytes: bytes) -> np.ndarray:
-    """Resize to 224×224 RGB, apply MobileNetV2 normalisation."""
+    """Resize to 224×224 RGB, scale to [0, 1] to match training."""
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     img = img.resize((224, 224))
-    arr = np.array(img, dtype=np.float32)
+    arr = np.array(img, dtype=np.float32) / 255.0
     arr = np.expand_dims(arr, axis=0)          # (1,224,224,3)
-    arr = mobilenet_preprocess(arr)             # scale to [-1, 1]
     return arr
 
 def preprocess_digit(image_bytes: bytes) -> np.ndarray:

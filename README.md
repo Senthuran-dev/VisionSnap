@@ -37,6 +37,15 @@ The frontend provides the graphical user interface. Open a new terminal window:
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file in the `frontend` directory and add the backend URL:
+```env
+VITE_API_URL=http://localhost:8001
+```
+
+Then start the development server:
+```bash
 npm run dev
 ```
 *(See `frontend/README.md` for more details)*

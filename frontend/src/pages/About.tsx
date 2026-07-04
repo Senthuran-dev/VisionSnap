@@ -62,7 +62,7 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
                 <div className="text-on-surface font-body-sm font-medium">MNIST Digits</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
-                <div className="text-on-surface font-body-sm font-medium">~34K</div>
+                <div className="text-on-surface font-body-sm font-medium">~225K</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">28x28 Grayscale</div>
               </div>

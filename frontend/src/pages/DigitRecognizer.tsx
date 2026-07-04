@@ -61,12 +61,12 @@ export const DigitRecognizer = () => {
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
         {/* Left Column: Canvas */}
-        <div className={`lg:col-span-${result ? '5' : '7'} flex flex-col gap-md`}>
+        <div className={`${result ? 'lg:col-span-5' : 'lg:col-span-7'} flex flex-col gap-md`}>
           <DrawingCanvas onPredict={handlePredict} isLoading={isLoading} />
         </div>
 
         {/* Right Column: Info & Examples / Result */}
-        <div className={`lg:col-span-${result ? '7' : '5'} flex flex-col gap-lg`}>
+        <div className={`${result ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col gap-lg`}>
           {result ? (
             <DigitResult result={result} onReset={reset} />
           ) : (
