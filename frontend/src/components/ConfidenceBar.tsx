@@ -1,17 +1,19 @@
-type Color = 'indigo' | 'sky' | 'emerald';
+interface Props {
+  value: number;
+  fillClass?: string;
+  bgClass?: string;
+  heightClass?: string;
+}
 
-const fills: Record<Color, string> = {
-  indigo:  'from-indigo-500 to-sky-400',
-  sky:     'from-sky-400 to-cyan-400',
-  emerald: 'from-emerald-400 to-teal-400',
-};
-
-interface Props { value: number; color?: Color }
-
-export const ConfidenceBar = ({ value, color = 'indigo' }: Props) => (
-  <div className='w-full h-3 bg-slate-100 rounded-full overflow-hidden'>
+export const ConfidenceBar = ({ 
+  value, 
+  fillClass = 'bg-primary', 
+  bgClass = 'bg-surface-variant',
+  heightClass = 'h-3'
+}: Props) => (
+  <div className={`w-full ${heightClass} ${bgClass} rounded-full overflow-hidden shadow-inner`}>
     <div
-      className={`h-full bg-gradient-to-r ${fills[color]} rounded-full transition-all duration-700`}
+      className={`h-full ${fillClass} rounded-full transition-all duration-700`}
       style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
     />
   </div>

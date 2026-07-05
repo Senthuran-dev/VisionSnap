@@ -21,7 +21,7 @@ export default function Home() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-lg text-on-surface-variant font-body-sm text-body-sm mt-md">
-          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> 97.8% accuracy on MNIST digits</span>
+          <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> 98.8% accuracy on MNIST digits</span>
           <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> MobileNetV2 transfer learning</span>
           <span className="flex items-center gap-xs"><span className="material-symbols-outlined text-[16px] text-primary">check</span> Results in under 1 second</span>
         </div>
@@ -29,62 +29,82 @@ export default function Home() {
         {/* Hero Preview Card (Bento Style) */}
         <div className="mt-xl w-full max-w-4xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col md:flex-row text-left">
           <div className="md:w-1/2 bg-surface-container p-4">
-            <img alt="Hero Dog" className="w-full h-64 object-cover rounded-lg border border-outline-variant" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1000&auto=format&fit=crop" />
+            {/* Mock Image Upload */}
+            <div className="aspect-square bg-surface border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center p-md">
+              <span className="material-symbols-outlined text-4xl text-on-surface-variant mb-sm">upload_file</span>
+              <div className="font-label-md text-on-surface">Upload pet photo</div>
+              <div className="text-center font-body-sm text-on-surface-variant mt-xs">Cat or Dog</div>
+            </div>
           </div>
-          <div className="md:w-1/2 p-lg flex flex-col justify-center gap-md">
-            <div className="inline-flex items-center gap-xs bg-secondary-fixed text-on-secondary-fixed px-sm py-base rounded-full font-label-sm text-label-sm w-max">
-              <span className="material-symbols-outlined text-[16px]">task_alt</span> Classification Complete
+          <div className="md:w-1/2 p-xl flex flex-col justify-center border-t md:border-t-0 md:border-l border-outline-variant bg-surface-container-lowest">
+            <div className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Live Prediction</div>
+            <div className="font-headline-lg text-headline-lg text-on-surface">Golden Retriever</div>
+            <div className="flex items-center gap-sm mt-sm mb-lg">
+              <div className="flex-grow h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                <div className="h-full bg-primary" style={{ width: '99%' }}></div>
+              </div>
+              <span className="font-label-md text-label-md text-primary">99.2%</span>
             </div>
-            <h3 className="font-headline-lg text-headline-lg">Dog <span className="material-symbols-outlined align-middle">pets</span></h3>
-            <div className="w-full bg-surface-container rounded-full h-2 mt-xs">
-              <div className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style={{ width: '87%' }}></div>
-            </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant">Confidence Score: 87%</p>
+            <p className="font-body-md text-body-md text-on-surface-variant mb-lg">
+              Our fine-tuned MobileNetV2 model accurately distinguishes between cats and dogs with 80.0% validation accuracy.
+            </p>
+            <Link to="/catdog" className="inline-flex items-center gap-xs text-primary font-label-md text-label-md group">
+              Try it now <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Mode Selection Section */}
-      <section className="max-w-container-max mx-auto px-gutter mt-xxl py-xl">
-        <div className="text-center mb-xl">
-          <h2 className="font-headline-lg text-headline-lg">What do you want to classify?</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
-          {/* Card 1 */}
-          <Link to="/catdog" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
-            <div className="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-md">
-              <span className="material-symbols-outlined text-on-primary-container text-3xl">pets</span>
-            </div>
-            <h3 className="font-headline-md text-headline-md mb-xs">Cat vs Dog Detector</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Utilizes MobileNetV2 architecture for high-speed, accurate pet identification.</p>
-            <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Cat vs Dog <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
-          </Link>
-
-          {/* Card 2 */}
-          <Link to="/digit" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
-            <div className="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
-            <div className="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-md">
-              <span className="material-symbols-outlined text-on-secondary-container text-3xl">draw</span>
-            </div>
-            <h3 className="font-headline-md text-headline-md mb-xs">Digit Recognizer</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on the MNIST dataset for robust handwritten digit parsing.</p>
-            <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Digit Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
-          </Link>
+      {/* Models Section */}
+      <section className="bg-surface-container py-[72px]">
+        <div className="max-w-container-max mx-auto px-gutter">
+          <div className="text-center mb-xl">
+            <h2 className="font-headline-lg text-headline-lg">What do you want to classify?</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            {/* Card 1 */}
+            <Link to="/catdog" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+              <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+              <div className="flex items-center justify-between mb-md">
+                <div className="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined">pets</span>
+                </div>
+                <span className="bg-primary-fixed text-primary px-sm py-base rounded-full font-label-sm text-label-sm">80.0% Accuracy</span>
+              </div>
+              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-primary transition-colors">Cat vs Dog</h3>
+              <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Utilizes MobileNetV2 architecture for high-speed, accurate pet identification.</p>
+              <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Cat vs Dog <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+            </Link>
+            
+            {/* Card 2 */}
+            <Link to="/digit" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+              <div className="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+              <div className="flex items-center justify-between mb-md">
+                <div className="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center text-secondary">
+                  <span className="material-symbols-outlined">draw</span>
+                </div>
+                <span className="bg-secondary-fixed text-secondary px-sm py-base rounded-full font-label-sm text-label-sm">98.8% Accuracy</span>
+              </div>
+              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-secondary transition-colors">Digit Recognizer</h3>
+              <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on MNIST to instantly recognize handwritten numbers.</p>
+              <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Digit Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Accuracy Stats Bar */}
+      {/* Quick Stats Section */}
       <section className="max-w-container-max mx-auto px-gutter mt-lg">
         <div className="bg-primary-fixed rounded-xl p-lg flex flex-col md:flex-row justify-around items-center gap-md border border-primary-fixed-dim text-center">
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">97.8%</div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">98.8%</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">MNIST Accuracy</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
+          <div className="w-full h-px md:hidden bg-primary-fixed-dim"></div>
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">84%</div>
+            <div className="font-display-lg text-display-lg text-on-primary-fixed">80.0%</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">Cat/Dog Accuracy</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>

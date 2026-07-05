@@ -1,5 +1,6 @@
 import type { DigitResultType } from '../types';
 import { Link } from 'react-router-dom';
+import { ConfidenceBar } from './ConfidenceBar';
 
 interface Props { result: DigitResultType; onReset: () => void }
 
@@ -28,9 +29,7 @@ export const DigitResult = ({ result, onReset }: Props) => {
             <span className="font-headline-md text-headline-md text-on-surface">Confidence Score</span>
             <span className="font-headline-md text-headline-md text-[#10B981] font-bold">{result.confidence}%</span>
           </div>
-          <div className="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
-            <div className="bg-[#10B981] h-full rounded-full transition-all" style={{ width: `${result.confidence}%` }}></div>
-          </div>
+          <ConfidenceBar value={result.confidence} fillClass="bg-[#10B981]" heightClass="h-2" />
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-xs">Custom CNN Model Evaluation</p>
         </div>
       </div>

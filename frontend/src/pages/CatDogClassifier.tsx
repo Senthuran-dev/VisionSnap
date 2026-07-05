@@ -73,7 +73,7 @@ export const CatDogClassifier = () => {
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
         {/* Left Column: Upload */}
-        <div className={`lg:col-span-${result ? '5' : '7'} flex flex-col gap-md`}>
+        <div className={`${result ? 'lg:col-span-5' : 'lg:col-span-7'} flex flex-col gap-md`}>
           {preview ? (
             <div className="w-full bg-surface-container-lowest rounded-xl border border-outline-variant p-sm shadow-sm flex flex-col gap-md relative">
               <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-outline-variant/50 bg-surface-variant">
@@ -106,7 +106,7 @@ export const CatDogClassifier = () => {
         </div>
 
         {/* Right Column: Info / Result */}
-        <div className={`lg:col-span-${result ? '7' : '5'} flex flex-col gap-lg`}>
+        <div className={`${result ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col gap-lg`}>
           {result ? (
             <CatDogResult result={result} onReset={reset} />
           ) : isLoading ? (
@@ -151,7 +151,7 @@ export const CatDogClassifier = () => {
                   </div>
                   <div className="flex justify-between items-center py-xs border-b border-outline-variant">
                     <span className="font-body-sm text-on-surface-variant">Accuracy</span>
-                    <span className="font-body-sm text-on-surface font-medium">84.0%</span>
+                    <span className="font-body-sm text-on-surface font-medium">80.0%</span>
                   </div>
                   <div className="flex justify-between items-center py-xs">
                     <span className="font-body-sm text-on-surface-variant">Inference Time</span>

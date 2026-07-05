@@ -1,5 +1,6 @@
 import type { CatDogResultType } from '../types';
 import { Link } from 'react-router-dom';
+import { ConfidenceBar } from './ConfidenceBar';
 
 interface Props { result: CatDogResultType; onReset: () => void }
 
@@ -25,9 +26,7 @@ export const CatDogResult = ({ result, onReset }: Props) => (
         <span className="font-label-md text-on-surface">Confidence Score</span>
         <span className="font-headline-md text-primary font-bold">{result.confidence}%</span>
       </div>
-      <div className="w-full h-3 bg-surface-variant rounded-full overflow-hidden shadow-inner">
-        <div className="h-full bg-gradient-to-r from-primary to-secondary rounded-full" style={{ width: `${result.confidence}%` }}></div>
-      </div>
+      <ConfidenceBar value={result.confidence} fillClass="bg-gradient-to-r from-primary to-secondary" />
     </div>
     
     {/* Breakdown */}

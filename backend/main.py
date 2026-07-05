@@ -3,13 +3,8 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 import numpy as np
-import io, os
+import io
 import tensorflow as tf
-from tensorflow.keras.applications.mobilenet_v2 import \
-    preprocess_input as mobilenet_preprocess
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # ── Model store ──────────────────────────────────────────────────
 models: dict = {}
@@ -17,10 +12,10 @@ models: dict = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     models["catdog"] = tf.keras.models.load_model(
-        "models/mobilenet_cats_dogs.h5"
+        "models/mobilenet_cats_dogs.keras"
     )
     models["mnist"] = tf.keras.models.load_model(
-        "models/mnist_model.h5"
+        "models/mnist_model.keras"
     )
     print("Both models loaded")
     yield
@@ -36,7 +31,6 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
