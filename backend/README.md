@@ -10,8 +10,8 @@ This directory contains the Python FastAPI backend for the VisionSnap applicatio
 
 ## 📂 Models
 The backend expects pre-trained models to be placed in the `models/` directory:
-- `models/mnist_model.h5`: Custom CNN for handwritten digit recognition.
-- `models/mobilenet_cats_dogs.h5`: MobileNetV2 architecture fine-tuned for cat vs dog classification.
+- `models/mnist_model.keras`: Custom CNN for handwritten digit recognition.
+- `models/mobilenet_cats_dogs.keras`: MobileNetV2 architecture fine-tuned for cat vs dog classification.
 
 ## 🚀 Development Setup
 

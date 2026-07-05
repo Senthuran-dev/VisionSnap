@@ -7,7 +7,7 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 ## 🏗️ Architecture
 - **Frontend**: A highly responsive, beautifully styled UI built with **React**, **TypeScript**, **Vite**, and **TailwindCSS**.
 - **Backend**: A blazing-fast **FastAPI** server that loads and runs TensorFlow/Keras models and serves predictions via REST API endpoints.
-- **Machine Learning**: Pre-trained deep learning models (`.h5` files) trained on the MNIST and Kaggle Cats vs Dogs datasets.
+- **Machine Learning**: Pre-trained deep learning models (`.keras` files) trained on the MNIST and Kaggle Cats vs Dogs datasets.
 
 ## 🚀 Getting Started
 
@@ -55,7 +55,7 @@ Open `http://localhost:5173` in your browser and start classifying!
 ---
 
 ## 🔬 Background (Original Project)
-This repository originated as an educational **Image Recognition Pipeline** demonstrating the evolution of a computer vision system—from basic digit recognition to sophisticated image classification using state-of-the-art architectures. You can find the original Jupyter Notebook (`Image_Recognition.ipynb`) in the root directory.
+This repository originated as an educational **Image Recognition Pipeline** demonstrating the evolution of a computer vision system-from basic digit recognition to sophisticated image classification using state-of-the-art architectures. You can find the original Jupyter Notebook (`Image_Recognition.ipynb`) in the root directory.
 
 **Original Objectives:**
 - Master Image Preprocessing
