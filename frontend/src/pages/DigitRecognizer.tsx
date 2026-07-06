@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { DrawingCanvas }  from '../components/DrawingCanvas';
+import { DrawingCanvas, type DrawingCanvasHandle } from '../components/DrawingCanvas';
 import { DigitResult }    from '../components/DigitResult';
 import { classifyDigit }  from '../services/api';
 import type { DigitResultType } from '../types';
 
 export const DigitRecognizer = () => {
+  const canvasRef = useRef<DrawingCanvasHandle>(null);
   const [result,    setResult]    = useState<DigitResultType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error,     setError]     = useState<string | null>(null);
@@ -17,7 +18,7 @@ export const DigitRecognizer = () => {
     finally { setIsLoading(false); }
   };
 
-  const reset = () => { setResult(null); setError(null); };
+  const reset = () => { setResult(null); setError(null); canvasRef.current?.clear(); };
 
   return (
     <main className="flex-grow pt-[96px] pb-[80px] max-w-container-max mx-auto px-gutter w-full">
@@ -62,7 +63,7 @@ export const DigitRecognizer = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
         {/* Left Column: Canvas */}
         <div className={`${result ? 'lg:col-span-5' : 'lg:col-span-7'} flex flex-col gap-md`}>
-          <DrawingCanvas onPredict={handlePredict} isLoading={isLoading} />
+          <DrawingCanvas ref={canvasRef} onPredict={handlePredict} isLoading={isLoading} />
         </div>
 
         {/* Right Column: Info & Examples / Result */}

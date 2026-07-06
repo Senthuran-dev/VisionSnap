@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 import numpy as np
 import io
+import os
 import tensorflow as tf
 
 # ── Model store ──────────────────────────────────────────────────
@@ -30,7 +31,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=os.getenv("ALLOWED_ORIGINS", "*").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -72,8 +73,8 @@ async def predict_catdog(file: UploadFile = File(...)):
     try:
         arr = preprocess_catdog(raw_bytes)
         raw = float(models["catdog"].predict(arr, verbose=0)[0][0])
-    except Exception as e:
-        raise HTTPException(500, f"Prediction failed: {e}")
+    except Exception:
+        raise HTTPException(500, "Internal Server Error during prediction")
 
     # raw = sigmoid output: 0 = Cat, 1 = Dog
     label = "Dog" if raw > 0.5 else "Cat"
@@ -94,12 +95,14 @@ async def predict_digit(file: UploadFile = File(...)):
         raise HTTPException(400, "File must be an image")
 
     raw_bytes = await file.read()
+    if len(raw_bytes) > 10 * 1024 * 1024:
+        raise HTTPException(400, "Image too large. Max 10 MB.")
 
     try:
         arr   = preprocess_digit(raw_bytes)
         preds = models["mnist"].predict(arr, verbose=0)[0]   # (10,)
-    except Exception as e:
-        raise HTTPException(500, f"Prediction failed: {e}")
+    except Exception:
+        raise HTTPException(500, "Internal Server Error during prediction")
 
     digit = int(np.argmax(preds))
     conf  = float(preds[digit])

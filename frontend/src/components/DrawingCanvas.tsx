@@ -1,8 +1,12 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, forwardRef, useImperativeHandle } from 'react';
+
+export interface DrawingCanvasHandle {
+  clear: () => void;
+}
 
 interface Props { onPredict: (blob: Blob) => void; isLoading: boolean }
 
-export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
+export const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(({ onPredict, isLoading }, ref) => {
   const canvasRef   = useRef<HTMLCanvasElement>(null);
   const drawingRef  = useRef(false);
   const [hasDrawn, setHasDrawn] = useState(false);
@@ -58,6 +62,8 @@ export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
 
   const clear = () => { initCanvas(); setHasDrawn(false); };
 
+  useImperativeHandle(ref, () => ({ clear }));
+
   const predict = () => {
     canvasRef.current?.toBlob(b => b && onPredict(b), 'image/png');
   };
@@ -90,4 +96,4 @@ export const DrawingCanvas = ({ onPredict, isLoading }: Props) => {
       </button>
     </div>
   );
-};
+});

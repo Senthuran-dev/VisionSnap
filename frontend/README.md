@@ -3,7 +3,7 @@
 This directory contains the user interface for the VisionSnap application. It is built with a modern web stack designed for performance and excellent developer experience.
 
 ## 🛠️ Tech Stack
-- **React 18**: UI Library
+- **React 19**: UI Library
 - **TypeScript**: Static typing for robustness
 - **Vite**: Next-generation frontend tooling and bundler
 - **Tailwind CSS**: Utility-first CSS framework for rapid UI styling

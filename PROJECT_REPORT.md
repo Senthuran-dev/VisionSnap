@@ -70,7 +70,7 @@ The project originated as an educational **Image Recognition Pipeline** (documen
 - Interactive **HTML5 Canvas** drawing tool with touch support
 - Draw digits 0–9 freehand on a 280×280 canvas
 - Instant classification with **Top-3 predictions** and confidence bars
-- Powered by a **Custom 3-Layer CNN** trained on MNIST
+- Powered by a **Custom CNN (2 Conv2D + Dropout)** trained on MNIST
 
 ### 🎨 Modern UI/UX
 - Fully responsive layout (mobile, tablet, desktop)
@@ -193,12 +193,12 @@ The application follows a **Client-Server (REST)** architecture with clear separ
 
 | Feature | Cat vs Dog Classifier | Digit Recognizer |
 |---|---|---|
-| **Architecture** | MobileNetV2 (Fine-tuned) | Custom 3-Layer CNN |
+| **Architecture** | MobileNetV2 (Fine-tuned) | Custom CNN (2 Conv2D + Dropout) |
 | **Training Strategy** | Transfer Learning (ImageNet weights) | Trained from Scratch |
 | **Dataset** | Kaggle Cats & Dogs | MNIST Handwritten Digits |
 | **Input Size** | 224 × 224 × 3 (RGB) | 28 × 28 × 1 (Grayscale) |
 | **Output** | Sigmoid (binary: Cat/Dog) | Softmax (10 classes: 0–9) |
-| **Parameters** | ~2.2 Million | ~225 Thousand |
+| **Parameters** | ~2.4 Million | ~225 Thousand |
 | **Model File** | `mobilenet_cats_dogs.keras` (10.27 MB) | `mnist_model.keras` (0.93 MB) |
 | **Validation Accuracy** | 80.0% | 98.8% |
 | **Inference Time** | < 1 second | < 1 second |
@@ -250,12 +250,11 @@ graph LR
     end
 
     subgraph "CNN Architecture"
-        C1["Conv2D + ReLU<br/>(Layer 1)"]
+        C1["Conv2D (32)<br/>+ ReLU"]
         P1["MaxPooling2D"]
-        C2["Conv2D + ReLU<br/>(Layer 2)"]
+        C2["Conv2D (64)<br/>+ ReLU"]
         P2["MaxPooling2D"]
-        C3["Conv2D + ReLU<br/>(Layer 3)"]
-        P3["MaxPooling2D"]
+        D0["Dropout (0.25)"]
     end
 
     subgraph "Classifier"
@@ -264,7 +263,7 @@ graph LR
         D2["Dense (10 units)<br/>Softmax"]
     end
 
-    I --> C1 --> P1 --> C2 --> P2 --> C3 --> P3 --> F --> D1 --> D2
+    I --> C1 --> P1 --> C2 --> P2 --> D0 --> F --> D1 --> D2
 
     style I fill:#c9e6ff,stroke:#006591
     style D2 fill:#e1e0ff,stroke:#4648d4
@@ -590,7 +589,7 @@ VisionSnap/
 |---|---|---|
 | Backend source files | 2 (main.py, requirements.txt) | ~4.3 KB |
 | ML model files | 2 | ~11.2 MB |
-| Frontend source files (TSX/TS) | 14 | ~60 KB |
+| Frontend source files (TSX/TS) | 15 | ~60 KB |
 | Config files | 8 | ~8 KB |
 | Documentation (README) | 3 + this report | ~5 KB |
 
