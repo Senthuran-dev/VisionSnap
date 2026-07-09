@@ -8,7 +8,7 @@ export const UploadZone = ({ onFile, isLoading }: Props) => {
     if (accepted[0]) onFile(accepted[0]);
   }, [onFile]);
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, isDragActive, fileRejections } = useDropzone({
     onDrop,
     accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp'] },
     maxFiles: 1,
@@ -32,6 +32,11 @@ export const UploadZone = ({ onFile, isLoading }: Props) => {
       <div className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-surface-tint transition-colors shadow-sm pointer-events-none">
         Browse Files
       </div>
+      {fileRejections.length > 0 && (
+        <div className="mt-md text-error font-body-sm text-center">
+          {fileRejections[0].errors[0].message}
+        </div>
+      )}
     </div>
   );
 };

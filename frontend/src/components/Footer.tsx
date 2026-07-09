@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+
 
 export const Footer = () => {
   return (
@@ -12,10 +12,8 @@ export const Footer = () => {
           <p className="font-body-sm text-body-sm text-on-surface-variant">&copy; {new Date().getFullYear()} VisionSnap AI. All rights reserved.</p>
         </div>
         <div className="col-span-1 md:col-span-3 flex flex-wrap gap-lg md:justify-end">
-          <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Privacy Policy</Link>
-          <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Terms of Service</Link>
-          <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">API Docs</Link>
-          <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Support</Link>
+          <a href="https://github.com/Senthuran-dev/VisionSnap" target="_blank" rel="noopener noreferrer" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Source Code</a>
+          <a href={import.meta.env.VITE_API_URL + '/docs'} target="_blank" rel="noopener noreferrer" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">API Docs</a>
         </div>
       </footer>
     </div>

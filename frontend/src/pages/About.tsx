@@ -6,11 +6,11 @@ export const About = () => {
         <div className="inline-flex items-center gap-xs bg-primary-fixed text-primary px-sm py-base rounded-full font-label-sm text-label-sm mb-lg">
           ABOUT VISIONSNAP
         </div>
-        <h1 className="font-display-lg text-display-lg max-w-4xl mb-lg">
+        <h1 className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg max-w-4xl mb-lg">
           Built with real ML, <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">not magic</span>
         </h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
-          VisionSnap is a fully deployed AI image classification app using production-grade deep learning models trained on real datasets. No gimmicks.
+          VisionSnap is designed for deployment on Render + Vercel, using production-grade deep learning models trained on real datasets. No gimmicks.
         </p>
       </section>
 
@@ -18,7 +18,7 @@ export const About = () => {
       <section className="max-w-container-max mx-auto px-gutter py-xl">
         <div className="text-center mb-xl">
           <div className="font-label-md text-label-md text-primary mb-xs uppercase tracking-wider">OUR MODELS</div>
-          <h2 className="font-headline-lg text-headline-lg">Two classifiers, one app</h2>
+          <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">Two classifiers, one app</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
           {/* Card 1 */}
@@ -103,7 +103,7 @@ export const About = () => {
       <section className="max-w-container-max mx-auto px-gutter py-[72px]">
         <div className="text-center mb-xl">
           <div className="font-label-md text-label-md text-primary mb-xs uppercase tracking-wider">TRAINING PIPELINE</div>
-          <h2 className="font-headline-lg text-headline-lg">From raw data to deployed model</h2>
+          <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">From raw data to deployed model</h2>
         </div>
         <div className="overflow-x-auto pb-lg">
           <div className="min-w-[900px] flex items-center justify-between px-md py-lg relative">
@@ -127,7 +127,7 @@ export const About = () => {
               <div className="text-center font-label-sm text-[11px] text-on-surface-variant">Test Set Metrics</div>
             </div>
             <div className="relative z-10 flex flex-col items-center w-[120px]">
-              <div className="w-full h-12 bg-secondary-fixed border-2 border-secondary rounded-full flex items-center justify-center font-label-md text-sm text-secondary shadow-sm mb-sm bg-white">Saved as .h5</div>
+              <div className="w-full h-12 bg-secondary-fixed border-2 border-secondary rounded-full flex items-center justify-center font-label-md text-sm text-secondary shadow-sm mb-sm bg-white">Saved as .keras</div>
               <div className="text-center font-label-sm text-[11px] text-on-surface-variant">Model Export</div>
             </div>
             <div className="relative z-10 flex flex-col items-center w-[120px]">
@@ -146,7 +146,7 @@ export const About = () => {
       <section className="bg-surface-container py-[72px]">
         <div className="max-w-container-max mx-auto px-gutter">
           <div className="text-center mb-xl">
-            <h2 className="font-headline-lg text-headline-lg">Tech Stack</h2>
+            <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">Tech Stack</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
             {/* Backend */}

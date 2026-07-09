@@ -6,6 +6,10 @@ import numpy as np
 import io
 import os
 import tensorflow as tf
+from pydantic import BaseModel
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ── Model store ──────────────────────────────────────────────────
 models: dict = {}
@@ -61,7 +65,16 @@ def preprocess_digit(image_bytes: bytes) -> np.ndarray:
 async def health():
     return {"status": "ok", "message": "VisionSnap API running"}
 
-@app.post("/predict/catdog")
+class Probabilities(BaseModel):
+    cat: float
+    dog: float
+
+class CatDogResponse(BaseModel):
+    label: str
+    confidence: float
+    probabilities: Probabilities
+
+@app.post("/predict/catdog", response_model=CatDogResponse)
 async def predict_catdog(file: UploadFile = File(...)):
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(400, "File must be an image (JPG/PNG/WEBP)")
@@ -89,7 +102,16 @@ async def predict_catdog(file: UploadFile = File(...)):
         },
     }
 
-@app.post("/predict/digit")
+class Top3Prediction(BaseModel):
+    digit: int
+    confidence: float
+
+class DigitResponse(BaseModel):
+    digit: int
+    confidence: float
+    top3: list[Top3Prediction]
+
+@app.post("/predict/digit", response_model=DigitResponse)
 async def predict_digit(file: UploadFile = File(...)):
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(400, "File must be an image")

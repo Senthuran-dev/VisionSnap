@@ -10,7 +10,7 @@ export default function Home() {
           Powered by MobileNetV2 &amp; TensorFlow
         </div>
 
-        <h1 className="font-display-lg text-display-lg max-w-3xl">
+        <h1 className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg max-w-3xl">
           AI Image Classification, <br />
           <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">Made Simple.</span>
         </h1>
@@ -38,7 +38,7 @@ export default function Home() {
           </div>
           <div className="md:w-1/2 p-xl flex flex-col justify-center border-t md:border-t-0 md:border-l border-outline-variant bg-surface-container-lowest">
             <div className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Live Prediction</div>
-            <div className="font-headline-lg text-headline-lg text-on-surface">Golden Retriever</div>
+            <div className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-on-surface">Golden Retriever</div>
             <div className="flex items-center gap-sm mt-sm mb-lg">
               <div className="flex-grow h-2 bg-surface-container-highest rounded-full overflow-hidden">
                 <div className="h-full bg-primary" style={{ width: '99%' }}></div>
@@ -59,7 +59,7 @@ export default function Home() {
       <section className="bg-surface-container py-[72px]">
         <div className="max-w-container-max mx-auto px-gutter">
           <div className="text-center mb-xl">
-            <h2 className="font-headline-lg text-headline-lg">What do you want to classify?</h2>
+            <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">What do you want to classify?</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
@@ -98,18 +98,18 @@ export default function Home() {
       <section className="max-w-container-max mx-auto px-gutter mt-lg">
         <div className="bg-primary-fixed rounded-xl p-lg flex flex-col md:flex-row justify-around items-center gap-md border border-primary-fixed-dim text-center">
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">98.8%</div>
+            <div className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-primary-fixed">98.8%</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">MNIST Accuracy</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
           <div className="w-full h-px md:hidden bg-primary-fixed-dim"></div>
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">80.0%</div>
+            <div className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-primary-fixed">80.0%</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">Cat/Dog Accuracy</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
           <div>
-            <div className="font-display-lg text-display-lg text-on-primary-fixed">&lt;1s</div>
+            <div className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-primary-fixed">&lt;1s</div>
             <div className="font-label-md text-label-md text-on-primary-fixed-variant">Inference Time</div>
           </div>
         </div>

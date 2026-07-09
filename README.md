@@ -12,8 +12,18 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 ## 🚀 Getting Started
 
 ### Prerequisites
+- [Git LFS](https://git-lfs.github.com/) (Required for downloading model files)
 - [Node.js](https://nodejs.org/) (for the frontend)
 - [Python 3.8+](https://www.python.org/) (for the backend)
+
+### Clone the Repository
+Because the ML models are stored in Git LFS, you must have LFS installed *before* cloning.
+```bash
+git lfs install
+git clone https://github.com/Senthuran-dev/VisionSnap.git
+cd VisionSnap
+git lfs pull
+```
 
 ### 1. Run the Backend (FastAPI)
 The backend loads the TensorFlow models and exposes the prediction endpoints.
