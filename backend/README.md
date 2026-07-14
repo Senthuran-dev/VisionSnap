@@ -3,15 +3,53 @@
 This directory contains the Python FastAPI backend for the VisionSnap application. It serves as the inference engine, receiving images from the frontend and returning predictions using TensorFlow/Keras models.
 
 ## 🛠️ Tech Stack
-- **FastAPI**: Modern, high-performance web framework for building APIs
-- **TensorFlow / Keras**: Deep learning framework used for model inference
-- **Pillow & NumPy**: Image processing and array manipulation
-- **Uvicorn**: ASGI web server
+
+| Technology | Version | Purpose |
+|---|---|---|
+| **Python** | 3.8+ | Core language |
+| **FastAPI** | 0.111.0 | REST API framework (async, high-performance) |
+| **Uvicorn** | 0.30.1 | ASGI web server (with `standard` extras) |
+| **TensorFlow** | 2.16.1 | Deep learning framework (model loading & inference) |
+| **Keras** | bundled with TF 2.16 | High-level neural network API |
+| **Pillow** | 10.3.0 | Image preprocessing (resize, color conversion) |
+| **NumPy** | 1.26.4 | Numerical array manipulation |
+| **python-multipart** | 0.0.9 | Multipart form data parsing (file uploads) |
+| **python-dotenv** | 1.0.1 | Environment variable management from `.env` files |
 
 ## 📂 Models
-The backend expects pre-trained models to be placed in the `models/` directory:
-- `models/mnist_model.keras`: Custom CNN for handwritten digit recognition.
-- `models/mobilenet_cats_dogs.keras`: MobileNetV2 architecture fine-tuned for cat vs dog classification.
+
+The backend expects pre-trained models to be placed in the `models/` directory (tracked via Git LFS):
+
+| Model File | Architecture | Task | Size |
+|---|---|---|---|
+| `models/mnist_model.keras` | Custom CNN (2 Conv2D + Dropout) | Handwritten digit recognition (0–9) | ~0.9 MB |
+| `models/mobilenet_cats_dogs.keras` | MobileNetV2 (fine-tuned) | Cat vs Dog classification | ~10.3 MB |
+
+Both models are loaded **once** at application startup using FastAPI's `lifespan` context manager and held in memory for the lifetime of the server, eliminating cold-start latency.
+
+## 🌐 API Endpoints
+
+| Method | Endpoint | Description | Response |
+|---|---|---|---|
+| `GET` | `/` | Health check | `{ status, message }` |
+| `POST` | `/predict/catdog` | Cat vs Dog classification | `{ label, confidence, probabilities }` |
+| `POST` | `/predict/digit` | Digit recognition | `{ digit, confidence, top3 }` |
+
+Both prediction endpoints accept `multipart/form-data` with an image file. Files must be a valid image type and ≤ 10 MB.
+
+**Interactive API docs (Swagger UI)** are available at `/docs` when the server is running.
+
+## ⚙️ Environment Variables
+
+Copy the `.env.example` file to `.env` and customize as needed:
+
+```env
+ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+```
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ALLOWED_ORIGINS` | `*` (all origins) | Comma-separated list of allowed CORS origins |
 
 ## 🚀 Development Setup
 
@@ -29,8 +67,30 @@ The backend expects pre-trained models to be placed in the `models/` directory:
    pip install -r requirements.txt
    ```
 
-4. **Start the API Server**
+4. **Configure Environment**
+   ```bash
+   cp .env.example .env
+   # Edit .env if needed
+   ```
+
+5. **Start the API Server**
    ```bash
    uvicorn main:app --reload --port 8001
    ```
-   The API will be available at `http://127.0.0.1:8001`. You can view the interactive API documentation (Swagger UI) at `http://127.0.0.1:8001/docs`.
+   The API will be available at `http://127.0.0.1:8001`.
+   Interactive API documentation (Swagger UI): `http://127.0.0.1:8001/docs`.
+
+## 🔧 Preprocessing Details
+
+### Cat/Dog (`/predict/catdog`)
+1. Open image as RGB (Pillow)
+2. Resize to 224 × 224 pixels
+3. Normalize to `[0, 1]` (float32)
+4. Expand dimensions → `(1, 224, 224, 3)`
+
+### Digit (`/predict/digit`)
+1. Convert to grayscale (`"L"` mode)
+2. Resize to 28 × 28 pixels
+3. Normalize to `[0, 1]` (float32)
+4. Auto-invert if border pixels have a light mean (> 0.5)  handles white canvas with dark strokes
+5. Expand dimensions → `(1, 28, 28, 1)`

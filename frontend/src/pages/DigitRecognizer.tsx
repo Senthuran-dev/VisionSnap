@@ -99,7 +99,7 @@ export const DigitRecognizer = () => {
                 <h3 className="font-headline-md text-body-lg font-semibold mb-md text-on-surface">Example Digits</h3>
                 <div className="grid grid-cols-5 gap-2">
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
-                    <div key={num} className="aspect-square bg-surface-container-low rounded border border-surface-variant flex items-center justify-center font-display-lg text-display-lg text-on-surface-variant opacity-60">
+                    <div key={num} className="aspect-square bg-surface-container-low rounded border border-surface-variant flex items-center justify-center font-headline-lg-mobile sm:font-display-lg text-headline-lg-mobile sm:text-display-lg text-on-surface-variant opacity-60">
                       {num}
                     </div>
                   ))}

@@ -32,7 +32,5 @@ Thumbs.db
 cat.jpg
 digit.png
 
-# (Note: .keras files are intentionally not ignored here, 
-# as they are small enough to commit and deploy to Render)
 
 PROJECT_REPORT.md

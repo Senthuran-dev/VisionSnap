@@ -79,7 +79,7 @@ export const CatDogClassifier = () => {
               <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-outline-variant/50 bg-surface-variant">
                 <img src={preview} alt="Uploaded" className="w-full h-full object-cover" />
                 {result && (
-                  <div className="absolute top-sm right-sm bg-white/95 backdrop-blur shadow-sm text-emerald-600 px-sm py-base rounded-full flex items-center gap-xs border border-emerald-100 font-label-sm">
+                  <div className="absolute top-sm right-sm bg-white/95 backdrop-blur shadow-sm text-success px-sm py-base rounded-full flex items-center gap-xs border border-success/20 font-label-sm">
                     <span className="material-symbols-outlined text-[16px]">check_circle</span> Done
                   </div>
                 )}

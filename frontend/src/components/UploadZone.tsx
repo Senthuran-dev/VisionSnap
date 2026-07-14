@@ -18,7 +18,7 @@ export const UploadZone = ({ onFile, isLoading }: Props) => {
 
   return (
     <div {...getRootProps()}
-      className={`w-full border-2 border-dashed rounded-xl p-xl flex flex-col items-center justify-center min-h-[400px] transition-colors cursor-pointer shadow-sm ${
+      className={`w-full border-2 border-dashed rounded-xl p-xl flex flex-col items-center justify-center min-h-[250px] sm:min-h-[400px] transition-colors cursor-pointer shadow-sm ${
         isDragActive
           ? 'border-primary bg-primary-fixed'
           : 'border-primary/40 bg-surface-container-lowest hover:bg-primary-fixed/20'

@@ -2,10 +2,9 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
+  theme: {
+    extend: {
+      "colors": {
                         "on-secondary-fixed": "#001e2f",
                         "on-error": "#ffffff",
                         "tertiary-container": "#b55d00",
@@ -52,7 +51,15 @@ export default {
                         "inverse-surface": "#303038",
                         "background": "#fcf8ff",
                         "surface-container-high": "#e9e6f3",
-                        "on-secondary": "#ffffff"
+                        "on-secondary": "#ffffff",
+                        "success": "#059669",             /* emerald-600 */
+                        "on-success": "#ffffff",          /* white */
+                        "success-container": "#ecfdf5",   /* emerald-50 */
+                        "on-success-container": "#047857",/* emerald-700 */
+                        "warning": "#d97706",             /* amber-600 */
+                        "on-warning": "#ffffff",          /* white */
+                        "warning-container": "#fef3c7",   /* amber-100 */
+                        "on-warning-container": "#b45309" /* amber-700 */
                     },
                     "borderRadius": {
                         "DEFAULT": "0.25rem",

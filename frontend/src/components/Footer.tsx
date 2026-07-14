@@ -13,7 +13,7 @@ export const Footer = () => {
         </div>
         <div className="col-span-1 md:col-span-3 flex flex-wrap gap-lg md:justify-end">
           <a href="https://github.com/Senthuran-dev/VisionSnap" target="_blank" rel="noopener noreferrer" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Source Code</a>
-          <a href={import.meta.env.VITE_API_URL + '/docs'} target="_blank" rel="noopener noreferrer" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">API Docs</a>
+          <a href={(import.meta.env.VITE_API_URL || 'http://localhost:8001') + '/docs'} target="_blank" rel="noopener noreferrer" className="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors">API Docs</a>
         </div>
       </footer>
     </div>

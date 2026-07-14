@@ -58,7 +58,7 @@ export const About = () => {
               <h3 className="font-headline-md text-headline-md mb-md">Custom CNN</h3>
               <div className="grid grid-cols-2 gap-y-sm gap-x-md text-sm mt-auto border-t border-outline-variant pt-md">
                 <div className="text-on-surface-variant font-label-sm">Architecture</div>
-                <div className="text-on-surface font-body-sm font-medium">3-Layer ConvNet</div>
+                <div className="text-on-surface font-body-sm font-medium">2-Layer ConvNet</div>
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
                 <div className="text-on-surface font-body-sm font-medium">MNIST Digits</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
@@ -71,13 +71,13 @@ export const About = () => {
           
           {/* Card 3 */}
           <div className="bg-surface rounded-xl border border-outline-variant relative overflow-hidden flex flex-col">
-            <div className="h-[6px] w-full bg-gradient-to-r from-amber-400 to-amber-600"></div>
+            <div className="h-[6px] w-full bg-gradient-to-r from-warning to-on-warning-container"></div>
             <div className="p-lg flex-grow flex flex-col">
               <div className="flex items-center justify-between mb-md">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                <div className="w-12 h-12 bg-warning-container rounded-full flex items-center justify-center text-warning">
                   <span className="material-symbols-outlined">grid_view</span>
                 </div>
-                <span className="bg-amber-100 text-amber-700 px-sm py-base rounded-full font-label-sm text-label-sm">Extended Pipeline</span>
+                <span className="bg-warning-container text-on-warning-container px-sm py-base rounded-full font-label-sm text-label-sm">Extended Pipeline</span>
               </div>
               <h3 className="font-headline-md text-headline-md mb-md">CIFAR-10 CNN</h3>
               <div className="grid grid-cols-2 gap-y-sm gap-x-md text-sm mt-auto border-t border-outline-variant pt-md">

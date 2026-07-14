@@ -27,9 +27,9 @@ export const DigitResult = ({ result, onReset }: Props) => {
         <div className="flex-grow w-full flex flex-col gap-sm justify-center">
           <div className="flex justify-between items-end mb-base">
             <span className="font-headline-md text-headline-md text-on-surface">Confidence Score</span>
-            <span className="font-headline-md text-headline-md text-[#10B981] font-bold">{result.confidence}%</span>
+            <span className="font-headline-md text-headline-md text-success font-bold">{result.confidence}%</span>
           </div>
-          <ConfidenceBar value={result.confidence} fillClass="bg-[#10B981]" heightClass="h-2" />
+          <ConfidenceBar value={result.confidence} fillClass="bg-success" heightClass="h-2" />
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-xs">Custom CNN Model Evaluation</p>
         </div>
       </div>

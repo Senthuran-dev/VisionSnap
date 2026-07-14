@@ -54,7 +54,9 @@ def preprocess_digit(image_bytes: bytes) -> np.ndarray:
     img = Image.open(io.BytesIO(image_bytes)).convert("L")
     img = img.resize((28, 28))
     arr = np.array(img, dtype=np.float32) / 255.0
-    if arr.mean() > 0.5:           # light bg (drawn digit) → invert
+    # Use border pixels to determine background color (robust to thick/bold digits)
+    border_pixels = np.concatenate([arr[0, :], arr[-1, :], arr[:, 0], arr[:, -1]])
+    if border_pixels.mean() > 0.5: # light bg (drawn digit) → invert
         arr = 1.0 - arr
     arr = np.expand_dims(arr, axis=0)   # batch dim  → (1,28,28)
     arr = np.expand_dims(arr, axis=-1)  # channel dim → (1,28,28,1)
