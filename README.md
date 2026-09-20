@@ -40,13 +40,9 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 
 ### Clone the Repository
 
-Because the ML models are stored in Git LFS, you must have LFS installed *before* cloning.
-
 ```bash
-git lfs install
 git clone https://github.com/Senthuran-dev/VisionSnap.git
 cd VisionSnap
-git lfs pull
 ```
 
 ### 1. Run the Backend (FastAPI)
