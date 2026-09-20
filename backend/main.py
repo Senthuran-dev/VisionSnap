@@ -8,19 +8,22 @@ import os
 import tensorflow as tf
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from pathlib import Path
 
 load_dotenv()
 
 # ── Model store ──────────────────────────────────────────────────
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "models"
 models: dict = {}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     models["catdog"] = tf.keras.models.load_model(
-        "models/mobilenet_cats_dogs.keras"
+        MODEL_DIR / "mobilenet_cats_dogs.keras"
     )
     models["mnist"] = tf.keras.models.load_model(
-        "models/mnist_model.keras"
+        MODEL_DIR / "mnist_model.keras"
     )
     print("Both models loaded")
     yield

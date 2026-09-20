@@ -35,9 +35,8 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Git LFS](https://git-lfs.github.com/)  **required** for downloading model files (`.keras`)
 - [Node.js](https://nodejs.org/) (v18+ recommended)  for the frontend
-- [Python 3.8+](https://www.python.org/)  for the backend
+- [Python 3.9–3.12](https://www.python.org/)  for the backend (Recommended: Python 3.11)
 
 ### Clone the Repository
 

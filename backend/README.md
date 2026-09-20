@@ -6,7 +6,7 @@ This directory contains the Python FastAPI backend for the VisionSnap applicatio
 
 | Technology | Version | Purpose |
 |---|---|---|
-| **Python** | 3.8+ | Core language |
+| **Python** | 3.9–3.12 | Core language (Recommended: Python 3.11) |
 | **FastAPI** | 0.111.0 | REST API framework (async, high-performance) |
 | **Uvicorn** | 0.30.1 | ASGI web server (with `standard` extras) |
 | **TensorFlow** | 2.16.1 | Deep learning framework (model loading & inference) |
@@ -18,7 +18,7 @@ This directory contains the Python FastAPI backend for the VisionSnap applicatio
 
 ## 📂 Models
 
-The backend expects pre-trained models to be placed in the `models/` directory (tracked via Git LFS):
+The backend expects pre-trained models to be placed in the `models/` directory:
 
 | Model File | Architecture | Task | Size |
 |---|---|---|---|
