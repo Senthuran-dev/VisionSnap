@@ -1,20 +1,20 @@
 import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { UploadZone }    from '../components/UploadZone';
-import { CatDogResult }  from '../components/CatDogResult';
-import { classifyCatDog } from '../services/api';
-import type { CatDogResultType } from '../types';
+import { ImageResult }  from '../components/ImageResult';
+import { classifyImage } from '../services/api';
+import type { ImageResultType } from '../types';
 
-export const CatDogClassifier = () => {
+export const ImageClassifier = () => {
   const [file,      setFile]      = useState<File | null>(null);
   const [preview,   setPreview]   = useState<string | null>(null);
-  const [result,    setResult]    = useState<CatDogResultType | null>(null);
+  const [result,    setResult]    = useState<ImageResultType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error,     setError]     = useState<string | null>(null);
 
   const run = useCallback(async (f: File) => {
     setError(null); setResult(null); setIsLoading(true);
-    try   { setResult(await classifyCatDog(f)); }
+    try   { setResult(await classifyImage(f)); }
     catch { setError('Classification failed. Try a different image.'); }
     finally { setIsLoading(false); }
   }, []);
@@ -39,18 +39,18 @@ export const CatDogClassifier = () => {
         <span className="material-symbols-outlined text-sm">chevron_right</span>
         <span className="text-on-surface-variant">Classify</span>
         <span className="material-symbols-outlined text-sm">chevron_right</span>
-        <span className="text-on-surface font-medium">Cat vs Dog</span>
+        <span className="text-on-surface font-medium">Image Classifier</span>
       </nav>
 
       {/* Page Header & Mode Switcher */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
         <div>
-          <h1 className="font-headline-lg text-headline-lg mb-xs">Cat vs Dog Classifier</h1>
-          <p className="text-on-surface-variant font-body-md text-body-md">Identify pets accurately using our MobileNetV2 model.</p>
+          <h1 className="font-headline-lg text-headline-lg mb-xs">Universal Image Classifier</h1>
+          <p className="text-on-surface-variant font-body-md text-body-md">Identify anything accurately using the MobileNetV2 ImageNet model.</p>
         </div>
         <div className="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max">
           <button className="px-4 py-2 rounded-md bg-primary-container text-on-primary-container border border-primary-container font-label-md text-label-md shadow-sm flex items-center gap-xs">
-            <span className="material-symbols-outlined text-[18px]">pets</span> Cat vs Dog
+            <span className="material-symbols-outlined text-[18px]">image_search</span> Image Classifier
           </button>
           <Link to="/digit" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
             <span className="material-symbols-outlined text-[18px]">draw</span> Digit Recognizer
@@ -108,7 +108,7 @@ export const CatDogClassifier = () => {
         {/* Right Column: Info / Result */}
         <div className={`${result ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col gap-lg`}>
           {result ? (
-            <CatDogResult result={result} onReset={reset} />
+            <ImageResult result={result} onReset={reset} />
           ) : isLoading ? (
             <div className="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col items-center justify-center min-h-[400px]">
               <div className="w-16 h-16 border-4 border-primary-fixed border-t-primary rounded-full animate-spin mb-md" />
@@ -125,7 +125,7 @@ export const CatDogClassifier = () => {
                 <div className="flex flex-col gap-md">
                   <div className="flex gap-sm items-start">
                     <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-label-sm font-bold flex-shrink-0 mt-0.5">1</div>
-                    <p className="font-body-sm text-on-surface">Upload a clear image of a cat or dog.</p>
+                    <p className="font-body-sm text-on-surface">Upload a clear image of any object, animal, or scene.</p>
                   </div>
                   <div className="flex gap-sm items-start">
                     <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-label-sm font-bold flex-shrink-0 mt-0.5">2</div>

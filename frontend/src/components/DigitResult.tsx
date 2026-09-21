@@ -51,9 +51,9 @@ export const DigitResult = ({ result, onReset }: Props) => {
         
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-md mt-lg border-t border-outline-variant pt-lg">
-          <Link to="/catdog" className="text-secondary font-label-sm text-label-sm hover:underline flex items-center gap-xs transition-colors group">
+          <Link to="/image" className="text-secondary font-label-sm text-label-sm hover:underline flex items-center gap-xs transition-colors group">
             <span className="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
-            Switch to Cat vs Dog
+            Switch to Image Classifier
           </Link>
           <button onClick={onReset} className="w-full sm:w-auto bg-primary text-on-primary px-xl py-sm rounded-lg font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm active:scale-[0.98] flex items-center justify-center gap-xs">
             Draw another digit

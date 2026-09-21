@@ -38,8 +38,8 @@ export const DigitRecognizer = () => {
           <p className="text-on-surface-variant font-body-md text-body-md">Identify handwritten numbers using our custom CNN model.</p>
         </div>
         <div className="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max">
-          <Link to="/catdog" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
-            <span className="material-symbols-outlined text-[18px]">pets</span> Cat vs Dog
+          <Link to="/image" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[18px]">image_search</span> Image Classifier
           </Link>
           <button className="px-4 py-2 rounded-md bg-secondary-container text-on-secondary-container border border-secondary-container font-label-md text-label-md shadow-sm flex items-center gap-xs">
             <span className="material-symbols-outlined text-[18px]">draw</span> Digit Recognizer

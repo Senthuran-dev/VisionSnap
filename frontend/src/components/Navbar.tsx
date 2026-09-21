@@ -16,13 +16,13 @@ export const Navbar = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-lg items-center">
           <Link to="/" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname === '/' ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Home</Link>
-          <Link to="/catdog" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname.startsWith('/catdog') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Cat vs Dog</Link>
+          <Link to="/image" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname.startsWith('/image') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Image Classifier</Link>
           <Link to="/digit" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname.startsWith('/digit') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Digit Recognizer</Link>
           <Link to="/about" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname === '/about' ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>About</Link>
         </div>
         
         <div className="hidden md:block">
-          <Link to="/catdog" className="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-tint transition-all active:scale-95">Try Now</Link>
+          <Link to="/image" className="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-tint transition-all active:scale-95">Try Now</Link>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -39,10 +39,10 @@ export const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-surface border-b border-surface-variant px-lg py-md flex flex-col gap-md shadow-md absolute w-full left-0 top-16">
           <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname === '/' ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Home</Link>
-          <Link to="/catdog" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname.startsWith('/catdog') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Cat vs Dog</Link>
+          <Link to="/image" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname.startsWith('/image') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Image Classifier</Link>
           <Link to="/digit" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname.startsWith('/digit') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Digit Recognizer</Link>
           <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname === '/about' ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>About</Link>
-          <Link to="/catdog" onClick={() => setIsMobileMenuOpen(false)} className="bg-primary text-on-primary px-4 py-3 mt-2 rounded-lg font-label-md text-label-md text-center hover:bg-surface-tint transition-colors">Try Now</Link>
+          <Link to="/image" onClick={() => setIsMobileMenuOpen(false)} className="bg-primary text-on-primary px-4 py-3 mt-2 rounded-lg font-label-md text-label-md text-center hover:bg-surface-tint transition-colors">Try Now</Link>
         </div>
       )}
     </header>

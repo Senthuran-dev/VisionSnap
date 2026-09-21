@@ -19,8 +19,8 @@ models: dict = {}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    models["catdog"] = tf.keras.models.load_model(
-        MODEL_DIR / "mobilenet_cats_dogs.keras"
+    models["image"] = tf.keras.applications.MobileNetV2(
+        weights="imagenet"
     )
     models["mnist"] = tf.keras.models.load_model(
         MODEL_DIR / "mnist_model.keras"
@@ -44,12 +44,13 @@ app.add_middleware(
 )
 
 # ── Preprocessing ────────────────────────────────────────────────
-def preprocess_catdog(image_bytes: bytes) -> np.ndarray:
-    """Resize to 224×224 RGB, scale to [0, 1] to match training."""
+def preprocess_image(image_bytes: bytes) -> np.ndarray:
+    """Resize to 224×224 RGB, preprocess for MobileNetV2."""
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     img = img.resize((224, 224))
-    arr = np.array(img, dtype=np.float32) / 255.0
+    arr = np.array(img, dtype=np.float32)
     arr = np.expand_dims(arr, axis=0)          # (1,224,224,3)
+    arr = tf.keras.applications.mobilenet_v2.preprocess_input(arr)
     return arr
 
 def preprocess_digit(image_bytes: bytes) -> np.ndarray:
@@ -70,17 +71,17 @@ def preprocess_digit(image_bytes: bytes) -> np.ndarray:
 async def health():
     return {"status": "ok", "message": "VisionSnap API running"}
 
-class Probabilities(BaseModel):
-    cat: float
-    dog: float
-
-class CatDogResponse(BaseModel):
+class Top3ImagePrediction(BaseModel):
     label: str
     confidence: float
-    probabilities: Probabilities
 
-@app.post("/predict/catdog", response_model=CatDogResponse)
-async def predict_catdog(file: UploadFile = File(...)):
+class ImageResponse(BaseModel):
+    label: str
+    confidence: float
+    top3: list[Top3ImagePrediction]
+
+@app.post("/predict/image", response_model=ImageResponse)
+async def predict_image(file: UploadFile = File(...)):
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(400, "File must be an image (JPG/PNG/WEBP)")
 
@@ -89,22 +90,21 @@ async def predict_catdog(file: UploadFile = File(...)):
         raise HTTPException(400, "Image too large. Max 10 MB.")
 
     try:
-        arr = preprocess_catdog(raw_bytes)
-        raw = float(models["catdog"].predict(arr, verbose=0)[0][0])
+        arr = preprocess_image(raw_bytes)
+        preds = models["image"].predict(arr, verbose=0)
+        decoded = tf.keras.applications.mobilenet_v2.decode_predictions(preds, top=3)[0]
     except Exception:
         raise HTTPException(500, "Internal Server Error during prediction")
 
-    # raw = sigmoid output: 0 = Cat, 1 = Dog
-    label = "Dog" if raw > 0.5 else "Cat"
-    conf  = raw if raw > 0.5 else 1.0 - raw
+    top3 = [
+        {"label": str(label).replace("_", " ").title(), "confidence": round(float(prob) * 100, 1)}
+        for (_, label, prob) in decoded
+    ]
 
     return {
-        "label":         label,
-        "confidence":    round(conf * 100, 1),
-        "probabilities": {
-            "cat": round((1.0 - raw) * 100, 1),
-            "dog": round(raw * 100, 1),
-        },
+        "label": top3[0]["label"],
+        "confidence": top3[0]["confidence"],
+        "top3": top3,
     }
 
 class Top3Prediction(BaseModel):

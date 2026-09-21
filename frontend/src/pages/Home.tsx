@@ -16,7 +16,7 @@ export default function Home() {
         </h1>
 
         <div className="flex gap-md mt-sm">
-          <Link to="/catdog" className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-surface-tint transition-all">Start Classifying →</Link>
+          <Link to="/image" className="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-surface-tint transition-all">Start Classifying →</Link>
           <Link to="/about" className="border border-outline-variant text-on-surface px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-all">See How It Works</Link>
         </div>
 
@@ -48,7 +48,7 @@ export default function Home() {
             <p className="font-body-md text-body-md text-on-surface-variant mb-lg">
               Our fine-tuned MobileNetV2 model accurately distinguishes between cats and dogs with 80.0% validation accuracy.
             </p>
-            <Link to="/catdog" className="inline-flex items-center gap-xs text-primary font-label-md text-label-md group">
+            <Link to="/image" className="inline-flex items-center gap-xs text-primary font-label-md text-label-md group">
               Try it now <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
             </Link>
           </div>
@@ -64,7 +64,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
             {/* Card 1 */}
-            <Link to="/catdog" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+            <Link to="/image" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
               <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
               <div className="flex items-center justify-between mb-md">
                 <div className="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center text-primary">
@@ -72,9 +72,9 @@ export default function Home() {
                 </div>
                 <span className="bg-primary-fixed text-primary px-sm py-base rounded-full font-label-sm text-label-sm">80.0% Accuracy</span>
               </div>
-              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-primary transition-colors">Cat vs Dog</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Utilizes MobileNetV2 architecture for high-speed, accurate pet identification.</p>
-              <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Cat vs Dog <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-primary transition-colors">Universal Image Classifier</h3>
+              <p className="font-body-md text-body-md text-on-surface-variant mb-md">Identify any object accurately using the MobileNetV2 ImageNet model.</p>
+              <div className="font-label-md text-label-md text-primary flex items-center gap-xs group-hover:gap-sm transition-all">Try Image Classifier <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
             </Link>
             
             {/* Card 2 */}

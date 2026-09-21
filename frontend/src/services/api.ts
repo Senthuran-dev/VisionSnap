@@ -1,14 +1,14 @@
 import axios from 'axios';
-import type { CatDogResultType, DigitResultType } from '../types';
+import type { ImageResultType, DigitResultType } from '../types';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8001',
 });
 
-export const classifyCatDog = async (file: File): Promise<CatDogResultType> => {
+export const classifyImage = async (file: File): Promise<ImageResultType> => {
   const fd = new FormData();
   fd.append('file', file);
-  const { data } = await api.post<CatDogResultType>('/predict/catdog', fd);
+  const { data } = await api.post<ImageResultType>('/predict/image', fd);
   return data;
 };
 

@@ -1,7 +1,7 @@
-export interface CatDogResultType {
-  label: 'Cat' | 'Dog';
+export interface ImageResultType {
+  label: string;
   confidence: number;
-  probabilities: { cat: number; dog: number };
+  top3: Array<{ label: string; confidence: number }>;
 }
 
 export interface DigitResultType {
