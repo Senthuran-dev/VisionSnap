@@ -25,7 +25,10 @@ async def lifespan(app: FastAPI):
     models["mnist"] = tf.keras.models.load_model(
         MODEL_DIR / "mnist_model.keras"
     )
-    print("Both models loaded")
+    models["emnist"] = tf.keras.models.load_model(
+        MODEL_DIR / "emnist_model.keras"
+    )
+    print("All models loaded")
     yield
     models.clear()
 
@@ -142,6 +145,46 @@ async def predict_digit(file: UploadFile = File(...)):
 
     return {
         "digit":      digit,
+        "confidence": round(conf * 100, 1),
+        "top3":       top3,
+    }
+
+class Top3LetterPrediction(BaseModel):
+    letter: str
+    confidence: float
+
+class LetterResponse(BaseModel):
+    letter: str
+    confidence: float
+    top3: list[Top3LetterPrediction]
+
+@app.post("/predict/letter", response_model=LetterResponse)
+async def predict_letter(file: UploadFile = File(...)):
+    if not file.content_type or not file.content_type.startswith("image/"):
+        raise HTTPException(400, "File must be an image")
+
+    raw_bytes = await file.read()
+    if len(raw_bytes) > 10 * 1024 * 1024:
+        raise HTTPException(400, "Image too large. Max 10 MB.")
+
+    try:
+        arr   = preprocess_digit(raw_bytes)
+        preds = models["emnist"].predict(arr, verbose=0)[0]   # (26,)
+    except Exception:
+        raise HTTPException(500, "Internal Server Error during prediction")
+
+    class_idx = int(np.argmax(preds))
+    letter = chr(class_idx + 65)
+    conf  = float(preds[class_idx])
+
+    top3_idx = np.argsort(preds)[::-1][:3]
+    top3 = [
+        {"letter": chr(int(i) + 65), "confidence": round(float(preds[i]) * 100, 1)}
+        for i in top3_idx
+    ]
+
+    return {
+        "letter":     letter,
         "confidence": round(conf * 100, 1),
         "top3":       top3,
     }

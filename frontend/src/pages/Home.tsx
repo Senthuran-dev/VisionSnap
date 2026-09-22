@@ -33,12 +33,12 @@ export default function Home() {
             <div className="aspect-square bg-surface border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center p-md">
               <span className="material-symbols-outlined text-4xl text-on-surface-variant mb-sm">upload_file</span>
               <div className="font-label-md text-on-surface">Upload pet photo</div>
-              <div className="text-center font-body-sm text-on-surface-variant mt-xs">Cat or Dog</div>
+              <div className="text-center font-body-sm text-on-surface-variant mt-xs">Any Object</div>
             </div>
           </div>
           <div className="md:w-1/2 p-xl flex flex-col justify-center border-t md:border-t-0 md:border-l border-outline-variant bg-surface-container-lowest">
             <div className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Live Prediction</div>
-            <div className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-on-surface">Golden Retriever</div>
+            <div className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-on-surface">Coffee Mug</div>
             <div className="flex items-center gap-sm mt-sm mb-lg">
               <div className="flex-grow h-2 bg-surface-container-highest rounded-full overflow-hidden">
                 <div className="h-full bg-primary" style={{ width: '99%' }}></div>
@@ -46,7 +46,7 @@ export default function Home() {
               <span className="font-label-md text-label-md text-primary">99.2%</span>
             </div>
             <p className="font-body-md text-body-md text-on-surface-variant mb-lg">
-              Our fine-tuned MobileNetV2 model accurately distinguishes between cats and dogs with 80.0% validation accuracy.
+              Our fine-tuned MobileNetV2 model accurately identifies 1,000 different objects using ImageNet weights.
             </p>
             <Link to="/image" className="inline-flex items-center gap-xs text-primary font-label-md text-label-md group">
               Try it now <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
@@ -70,7 +70,7 @@ export default function Home() {
                 <div className="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center text-primary">
                   <span className="material-symbols-outlined">pets</span>
                 </div>
-                <span className="bg-primary-fixed text-primary px-sm py-base rounded-full font-label-sm text-label-sm">80.0% Accuracy</span>
+                <span className="bg-primary-fixed text-primary px-sm py-base rounded-full font-label-sm text-label-sm">1000 Classes</span>
               </div>
               <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-primary transition-colors">Universal Image Classifier</h3>
               <p className="font-body-md text-body-md text-on-surface-variant mb-md">Identify any object accurately using the MobileNetV2 ImageNet model.</p>
@@ -86,9 +86,9 @@ export default function Home() {
                 </div>
                 <span className="bg-secondary-fixed text-secondary px-sm py-base rounded-full font-label-sm text-label-sm">98.8% Accuracy</span>
               </div>
-              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-secondary transition-colors">Digit Recognizer</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on MNIST to instantly recognize handwritten numbers.</p>
-              <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Digit Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-secondary transition-colors">Character Recognizer</h3>
+              <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on MNIST to instantly recognize handwritten digits and letters.</p>
+              <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Character Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
             </Link>
           </div>
         </div>
@@ -104,8 +104,8 @@ export default function Home() {
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
           <div className="w-full h-px md:hidden bg-primary-fixed-dim"></div>
           <div>
-            <div className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-primary-fixed">80.0%</div>
-            <div className="font-label-md text-label-md text-on-primary-fixed-variant">Cat/Dog Accuracy</div>
+            <div className="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-primary-fixed">90.1%</div>
+            <div className="font-label-md text-label-md text-on-primary-fixed-variant">Top-5 ImageNet</div>
           </div>
           <div className="hidden md:block w-px h-12 bg-primary-fixed-dim"></div>
           <div>

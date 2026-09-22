@@ -19,9 +19,9 @@
 
 VisionSnap is a modern, full-stack computer vision application that allows users to interactively use Deep Learning models from their browser. It features two primary capabilities:
 
-1. **🐱🐶 Cat vs Dog Classifier**: Upload any image (JPG, PNG, WebP  up to 10 MB) and get instant classification with confidence scores and probability breakdown. Powered by a **MobileNetV2** transfer learning model fine-tuned on the Kaggle Cats & Dogs dataset (80.0% validation accuracy).
+1. **🖼️ Image Classifier**: Upload any image (JPG, PNG, WebP  up to 10 MB) and get instant classification with confidence scores and probability breakdown. Powered by **MobileNetV2** (ImageNet weights).
 
-2. **✏️ Digit Recognizer**: Draw digits 0–9 on an interactive HTML5 Canvas (with touch support) and receive instant Top-3 predictions with confidence bars. Powered by a **Custom CNN (2 Conv2D + Dropout)** trained on MNIST (98.8% test accuracy).
+2. **✏️ Character Recognizer**: Draw digits 0–9 or letters A-Z on an interactive HTML5 Canvas (with touch support) and receive instant Top-3 predictions with confidence bars. Powered by **Custom CNNs (2 Conv2D + Dropout)** trained on MNIST and EMNIST.
 
 ## 🏗️ Architecture
 
@@ -118,7 +118,7 @@ VisionSnap/
 │   ├── README.md                     # Backend-specific documentation
 │   └── models/                       # Pre-trained ML model files (Git LFS)
 │       ├── mnist_model.keras         # Custom CNN for digit recognition (~0.9 MB)
-│       └── mobilenet_cats_dogs.keras # MobileNetV2 for cat/dog (~10.3 MB)
+│       └── emnist_model.keras        # Custom CNN for letter recognition (~0.9 MB)
 │
 └── frontend/                         # React Frontend
     ├── index.html                    # HTML shell (Google Fonts, Material Symbols)
@@ -138,7 +138,7 @@ VisionSnap/
         ├── App.tsx                   # Root component (BrowserRouter + Routes)
         ├── index.css                 # Tailwind CSS entry (@import "tailwindcss")
         ├── components/               # 7 reusable UI components
-        ├── pages/                    # 4 route-level page components
+        ├── pages/                    # 4 route-level page components (e.g. Character Recognizer)
         ├── services/                 # API communication layer (Axios)
         └── types/                    # TypeScript type definitions
 ```
@@ -148,8 +148,9 @@ VisionSnap/
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/` | Health check |
-| `POST` | `/predict/catdog` | Classify cat vs dog (multipart image upload) |
+| `POST` | `/predict/image` | Image classification (multipart image upload) |
 | `POST` | `/predict/digit` | Recognize handwritten digit (multipart image upload) |
+| `POST` | `/predict/letter` | Recognize handwritten letter (multipart image upload) |
 
 ## 🌐 Environment Variables
 

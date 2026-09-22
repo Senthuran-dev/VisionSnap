@@ -1,20 +1,20 @@
 import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { UploadZone }    from '../components/UploadZone';
-import { ImageResult }  from '../components/ImageResult';
+import { UploadZone } from '../components/UploadZone';
+import { ImageResult } from '../components/ImageResult';
 import { classifyImage } from '../services/api';
 import type { ImageResultType } from '../types';
 
 export const ImageClassifier = () => {
-  const [file,      setFile]      = useState<File | null>(null);
-  const [preview,   setPreview]   = useState<string | null>(null);
-  const [result,    setResult]    = useState<ImageResultType | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [result, setResult] = useState<ImageResultType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error,     setError]     = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const run = useCallback(async (f: File) => {
     setError(null); setResult(null); setIsLoading(true);
-    try   { setResult(await classifyImage(f)); }
+    try { setResult(await classifyImage(f)); }
     catch { setError('Classification failed. Try a different image.'); }
     finally { setIsLoading(false); }
   }, []);
@@ -137,7 +137,7 @@ export const ImageClassifier = () => {
                   </div>
                 </div>
               </div>
-              
+
               {/* Model info card */}
               <div className="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg">
                 <h3 className="font-headline-md text-body-lg font-semibold flex items-center gap-2 mb-md text-on-surface">
@@ -151,7 +151,7 @@ export const ImageClassifier = () => {
                   </div>
                   <div className="flex justify-between items-center py-xs border-b border-outline-variant">
                     <span className="font-body-sm text-on-surface-variant">Accuracy</span>
-                    <span className="font-body-sm text-on-surface font-medium">80.0%</span>
+                    <span className="font-body-sm text-on-surface font-medium">90.1%</span>
                   </div>
                   <div className="flex justify-between items-center py-xs">
                     <span className="font-body-sm text-on-surface-variant">Inference Time</span>

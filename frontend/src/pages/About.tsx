@@ -34,9 +34,9 @@ export const About = () => {
               <h3 className="font-headline-md text-headline-md mb-md">MobileNetV2 Classifier</h3>
               <div className="grid grid-cols-2 gap-y-sm gap-x-md text-sm mt-auto border-t border-outline-variant pt-md">
                 <div className="text-on-surface-variant font-label-sm">Architecture</div>
-                <div className="text-on-surface font-body-sm font-medium">MobileNetV2 (Fine-tuned)</div>
+                <div className="text-on-surface font-body-sm font-medium">MobileNetV2 (ImageNet weights)</div>
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
-                <div className="text-on-surface font-body-sm font-medium">Kaggle Cats &amp; Dogs</div>
+                <div className="text-on-surface font-body-sm font-medium">ImageNet</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
                 <div className="text-on-surface font-body-sm font-medium">~2.2M</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
@@ -55,12 +55,12 @@ export const About = () => {
                 </div>
                 <span className="bg-secondary-fixed text-secondary px-sm py-base rounded-full font-label-sm text-label-sm">Trained from Scratch</span>
               </div>
-              <h3 className="font-headline-md text-headline-md mb-md">Custom CNN</h3>
+              <h3 className="font-headline-md text-headline-md mb-md">Custom CNNs</h3>
               <div className="grid grid-cols-2 gap-y-sm gap-x-md text-sm mt-auto border-t border-outline-variant pt-md">
                 <div className="text-on-surface-variant font-label-sm">Architecture</div>
-                <div className="text-on-surface font-body-sm font-medium">2-Layer ConvNet</div>
+                <div className="text-on-surface font-body-sm font-medium">2-Layer ConvNets</div>
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
-                <div className="text-on-surface font-body-sm font-medium">MNIST Digits</div>
+                <div className="text-on-surface font-body-sm font-medium">MNIST &amp; EMNIST</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
                 <div className="text-on-surface font-body-sm font-medium">~225K</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>

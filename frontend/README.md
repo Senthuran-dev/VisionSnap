@@ -20,9 +20,9 @@ This directory contains the user interface for the VisionSnap application. It is
 - **Material Design 3** inspired color system and typography
 - **Glassmorphic navbar** with backdrop blur and active link highlighting
 - **Responsive layout**  mobile, tablet, and desktop
-- **4 pages**: Home, Cat vs Dog Classifier, Digit Recognizer, About
-- **7 reusable components**: Navbar, Footer, UploadZone, DrawingCanvas, CatDogResult, DigitResult, ConfidenceBar
-- **Interactive canvas** with mouse and touch support for digit drawing
+- **4 pages**: Home, Image Classifier, Character Recognizer, About
+- **7 reusable components**: Navbar, Footer, UploadZone, DrawingCanvas, ImageResult, DigitResult (handles characters), ConfidenceBar
+- **Interactive canvas** with mouse and touch support for character drawing
 - **Drag-and-drop** image upload with file validation (type, size)
 
 ## 📂 Source Structure
@@ -38,21 +38,21 @@ src/
 │   ├── Footer.tsx            # Site footer with branding and links
 │   ├── UploadZone.tsx        # Drag-and-drop image upload (react-dropzone)
 │   ├── DrawingCanvas.tsx     # HTML5 Canvas for digit drawing (mouse + touch)
-│   ├── CatDogResult.tsx      # Cat/Dog prediction display with confidence bars
-│   ├── DigitResult.tsx       # Digit prediction with Top-3 breakdown
+│   ├── ImageResult.tsx       # Image prediction display with confidence bars
+│   ├── DigitResult.tsx       # Character prediction with Top-3 breakdown
 │   └── ConfidenceBar.tsx     # Reusable animated progress bar
 │
 ├── pages/                    # Route-level page components
 │   ├── Home.tsx              # Landing page (hero, model cards, quick stats)
-│   ├── CatDogClassifier.tsx  # Image upload + cat/dog classification flow
-│   ├── DigitRecognizer.tsx   # Canvas drawing + digit recognition flow
+│   ├── ImageClassifier.tsx   # Image upload + classification flow
+│   ├── DigitRecognizer.tsx   # Canvas drawing + character recognition flow
 │   └── About.tsx             # Models, training pipeline, tech stack details
 │
 ├── services/                 # API communication layer
-│   └── api.ts                # Axios instance + classifyCatDog / classifyDigit
+│   └── api.ts                # Axios instance + classifyImage / classifyDigit / classifyLetter
 │
 └── types/                    # TypeScript type definitions
-    └── index.ts              # CatDogResultType, DigitResultType interfaces
+    └── index.ts              # ImageResultType, DigitResultType, LetterResultType interfaces
 ```
 
 ## 🚀 Development Setup
