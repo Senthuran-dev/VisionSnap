@@ -92,11 +92,6 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">32x32 RGB</div>
               </div>
-            </div>
-            {/* Now Clickable Overlay */}
-            <Link to="/cifar" className="absolute inset-0 bg-white/0 hover:bg-white/10 transition-colors flex items-center justify-center z-10 cursor-pointer group">
-              <span className="bg-warning text-on-warning px-lg py-sm rounded-full font-label-md text-label-md font-semibold shadow-lg group-hover:scale-105 transition-transform">Live Now!</span>
-            </Link>
           </div>
         </div>
       </section>
@@ -110,7 +105,7 @@ export const About = () => {
         <div className="overflow-x-auto pb-lg">
           <div className="min-w-[900px] flex items-center justify-between px-md py-lg relative">
             {/* Connecting Line */}
-            <div className="absolute top-1/2 left-[60px] right-[60px] h-[2px] border-t-2 border-dashed border-outline-variant -translate-y-1/2 z-0"></div>
+            <div className="absolute top-[calc(50%-12px)] left-[60px] right-[60px] h-[2px] border-t-2 border-dashed border-outline-variant -translate-y-1/2 z-0"></div>
             {/* Nodes */}
             <div className="relative z-10 flex flex-col items-center w-[120px]">
               <div className="w-full h-12 bg-surface border-2 border-outline-variant rounded-full flex items-center justify-center font-label-md text-sm text-on-surface shadow-sm mb-sm bg-white">Raw Dataset</div>

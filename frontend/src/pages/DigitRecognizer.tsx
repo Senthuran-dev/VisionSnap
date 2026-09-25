@@ -49,13 +49,16 @@ export const DigitRecognizer = () => {
           <h1 className="font-headline-lg text-headline-lg mb-xs">Character Recognizer</h1>
           <p className="text-on-surface-variant font-body-md text-body-md">Identify handwritten numbers or letters using our custom CNN models.</p>
         </div>
-        <div className="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max">
-          <Link to="/image" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs">
+        <div className="flex overflow-x-auto max-w-full bg-surface-container-lowest p-1 rounded-lg border border-outline-variant shadow-sm w-max scrollbar-hide">
+          <Link to="/image" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs whitespace-nowrap">
             <span className="material-symbols-outlined text-[18px]">image_search</span> Image Classifier
           </Link>
-          <div className="px-4 py-2 rounded-md bg-secondary-container text-on-secondary-container border border-secondary-container font-label-md text-label-md shadow-sm flex items-center gap-xs cursor-default">
+          <button className="px-4 py-2 rounded-md bg-secondary-container text-on-secondary-container border border-secondary-container font-label-md text-label-md shadow-sm flex items-center gap-xs whitespace-nowrap">
             <span className="material-symbols-outlined text-[18px]">draw</span> Recognizer
-          </div>
+          </button>
+          <Link to="/cifar" className="px-4 py-2 rounded-md text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-xs whitespace-nowrap">
+            <span className="material-symbols-outlined text-[18px]">grid_view</span> CIFAR-10
+          </Link>
         </div>
       </div>
 

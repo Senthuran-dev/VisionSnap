@@ -111,6 +111,7 @@ VisionSnap/
 ├── Image_Recognition.ipynb           # Original Jupyter notebook (training pipeline)
 ├── .gitattributes                    # Git LFS tracking rules (*.keras)
 ├── .gitignore                        # Git ignore rules
+├── render.yaml                       # Render deployment configuration
 │
 ├── backend/                          # FastAPI Backend
 │   ├── main.py                       # App entry point (routes, middleware, preprocessing)

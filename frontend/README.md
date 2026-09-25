@@ -92,7 +92,7 @@ The design tokens are defined in [`tailwind.config.js`](tailwind.config.js) and 
 | Token | Hex | Usage |
 |---|---|---|
 | `primary` | `#4648D4` | Primary actions, buttons, links |
-| `secondary` | `#006591` | Secondary actions, digit recognizer accent |
+| `secondary` | `#006591` | Secondary actions, Recognizer accent |
 | `tertiary` | `#904900` | Tertiary highlights |
 | `surface` | `#FCF8FF` | Page backgrounds |
 | `on-surface` | `#1B1B23` | Text on surface |
