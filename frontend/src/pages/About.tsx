@@ -11,7 +11,7 @@ export const About = () => {
           Built with real ML, <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">not magic</span>
         </h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
-          VisionSnap is designed for deployment on Render + Vercel, using production-grade deep learning models trained on real datasets. No gimmicks.
+          VisionSnap is designed for deployment on Google Cloud Run + Vercel, using production-grade deep learning models trained on real datasets. No gimmicks.
         </p>
       </section>
 
@@ -190,7 +190,7 @@ export const About = () => {
               <div className="flex flex-wrap justify-center gap-sm">
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-on-surface text-[20px]">cloud</span>
-                  <span className="font-label-md text-sm">Render</span>
+                  <span className="font-label-md text-sm">Google Cloud</span>
                 </div>
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-on-surface text-[20px]">dns</span>

@@ -15,6 +15,12 @@
   <img alt="TailwindCSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Senthuran-dev/VisionSnap/actions/workflows/ci.yml">
+    <img src="https://github.com/Senthuran-dev/VisionSnap/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+</p>
+
 ---
 
 VisionSnap is a modern, full-stack computer vision application that allows users to interactively use Deep Learning models from their browser. It features two primary capabilities:
@@ -32,7 +38,7 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 | **Frontend** | React 19, TypeScript 6.0, Vite 8.1, Tailwind CSS 4.3 | Responsive SPA with Material Design 3 aesthetics |
 | **Backend** | FastAPI 0.111, Uvicorn 0.30 | High-performance REST API for model inference |
 | **ML Models** | TensorFlow 2.16 / Keras | Pre-trained `.keras` model files loaded at startup |
-| **Deployment** | Vercel (frontend) + Render (backend) | Production hosting |
+| **Deployment** | Vercel (frontend) + Google Cloud Run (backend) | Production hosting |
 
 ## 🚀 Getting Started
 
@@ -111,9 +117,9 @@ VisionSnap/
 ├── Image_Recognition.ipynb           # Original Jupyter notebook (training pipeline)
 ├── .gitattributes                    # Git LFS tracking rules (*.keras)
 ├── .gitignore                        # Git ignore rules
-├── render.yaml                       # Render deployment configuration
 │
 ├── backend/                          # FastAPI Backend
+│   ├── Dockerfile                    # Google Cloud Run deployment config
 │   ├── main.py                       # App entry point (routes, middleware, preprocessing)
 │   ├── requirements.txt              # Python dependencies (pinned versions)
 │   ├── .env.example                  # Environment variable template
