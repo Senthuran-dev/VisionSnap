@@ -24,6 +24,7 @@ The backend expects pre-trained models to be placed in the `models/` directory:
 |---|---|---|---|
 | `models/mnist_model.keras` | Custom CNN (2 Conv2D + Dropout) | Handwritten digit recognition (0–9) | ~0.9 MB |
 | `models/emnist_model.keras` | Custom CNN (2 Conv2D + Dropout) | Handwritten letter recognition (A-Z) | ~0.9 MB |
+| `models/cifar10_model.keras` | Custom VGG-style CNN | CIFAR-10 object classification (10 classes) | ~16.2 MB |
 | `tf.keras.applications` | MobileNetV2 (ImageNet weights) | Image classification | N/A (runtime download) |
 
 Both models are loaded **once** at application startup using FastAPI's `lifespan` context manager and held in memory for the lifetime of the server, eliminating cold-start latency.
@@ -36,6 +37,7 @@ Both models are loaded **once** at application startup using FastAPI's `lifespan
 | `POST` | `/predict/image` | Image classification | `{ label, confidence, top3 }` |
 | `POST` | `/predict/digit` | Digit recognition | `{ digit, confidence, top3 }` |
 | `POST` | `/predict/letter` | Letter recognition | `{ letter, confidence, top3 }` |
+| `POST` | `/predict/cifar` | CIFAR-10 object classification | `{ label, confidence, top3 }` |
 
 Both prediction endpoints accept `multipart/form-data` with an image file. Files must be a valid image type and ≤ 10 MB.
 
@@ -96,3 +98,9 @@ ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
 3. Normalize to `[0, 1]` (float32)
 4. Auto-invert if border pixels have a light mean (> 0.5)  handles white canvas with dark strokes
 5. Expand dimensions → `(1, 28, 28, 1)`
+
+### CIFAR-10 (`/predict/cifar`)
+1. Open image as RGB (Pillow)
+2. Resize to 32 × 32 pixels
+3. Normalize to `[0, 1]` (float32)
+4. Expand dimensions → `(1, 32, 32, 3)`

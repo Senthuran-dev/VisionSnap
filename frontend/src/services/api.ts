@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { ImageResultType, DigitResultType, LetterResultType } from '../types';
+import type { ImageResultType, DigitResultType, LetterResultType, CifarResultType } from '../types';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8001',
@@ -23,5 +23,12 @@ export const classifyLetter = async (blob: Blob): Promise<LetterResultType> => {
   const fd = new FormData();
   fd.append('file', blob, 'letter.png');
   const { data } = await api.post<LetterResultType>('/predict/letter', fd);
+  return data;
+};
+
+export const classifyCifar = async (file: File): Promise<CifarResultType> => {
+  const fd = new FormData();
+  fd.append('file', file);
+  const { data } = await api.post<CifarResultType>('/predict/cifar', fd);
   return data;
 };

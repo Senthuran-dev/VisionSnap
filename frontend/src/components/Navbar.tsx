@@ -18,6 +18,9 @@ export const Navbar = () => {
           <Link to="/" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname === '/' ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Home</Link>
           <Link to="/image" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname.startsWith('/image') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Image Classifier</Link>
           <Link to="/digit" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname.startsWith('/digit') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>Digit Recognizer</Link>
+          <Link to="/cifar" className={`font-body-md text-body-md transition-colors cursor-pointer flex items-center gap-xs ${pathname.startsWith('/cifar') ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>
+            CIFAR-10 <span className="bg-warning-container text-on-warning-container text-[10px] px-1.5 py-0.5 rounded-full font-bold">NEW</span>
+          </Link>
           <Link to="/about" className={`font-body-md text-body-md transition-colors cursor-pointer ${pathname === '/about' ? 'text-primary border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-primary'}`}>About</Link>
         </div>
         
@@ -41,6 +44,9 @@ export const Navbar = () => {
           <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname === '/' ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Home</Link>
           <Link to="/image" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname.startsWith('/image') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Image Classifier</Link>
           <Link to="/digit" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname.startsWith('/digit') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>Digit Recognizer</Link>
+          <Link to="/cifar" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 flex items-center justify-between ${pathname.startsWith('/cifar') ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>
+            CIFAR-10 <span className="bg-warning-container text-on-warning-container text-[10px] px-1.5 py-0.5 rounded-full font-bold">NEW</span>
+          </Link>
           <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className={`font-body-md text-body-md py-2 ${pathname === '/about' ? 'text-primary font-semibold' : 'text-on-surface-variant'}`}>About</Link>
           <Link to="/image" onClick={() => setIsMobileMenuOpen(false)} className="bg-primary text-on-primary px-4 py-3 mt-2 rounded-lg font-label-md text-label-md text-center hover:bg-surface-tint transition-colors">Try Now</Link>
         </div>

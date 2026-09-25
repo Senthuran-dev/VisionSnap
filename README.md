@@ -23,6 +23,8 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 
 2. **✏️ Character Recognizer**: Draw digits 0–9 or letters A-Z on an interactive HTML5 Canvas (with touch support) and receive instant Top-3 predictions with confidence bars. Powered by **Custom CNNs (2 Conv2D + Dropout)** trained on MNIST and EMNIST.
 
+3. **🚗 CIFAR-10 Classifier**: Upload 32x32 RGB images of everyday objects (airplanes, cars, birds, cats, deer, dogs, frogs, horses, ships, trucks) and classify them using a **Custom VGG-style CNN** trained on the CIFAR-10 dataset.
+
 ## 🏗️ Architecture
 
 | Layer | Technology | Purpose |
@@ -118,7 +120,8 @@ VisionSnap/
 │   ├── README.md                     # Backend-specific documentation
 │   └── models/                       # Pre-trained ML model files (Git LFS)
 │       ├── mnist_model.keras         # Custom CNN for digit recognition (~0.9 MB)
-│       └── emnist_model.keras        # Custom CNN for letter recognition (~0.9 MB)
+│       ├── emnist_model.keras        # Custom CNN for letter recognition (~0.9 MB)
+│       └── cifar10_model.keras       # Custom VGG-style CNN for CIFAR-10 (~16.2 MB)
 │
 └── frontend/                         # React Frontend
     ├── index.html                    # HTML shell (Google Fonts, Material Symbols)
@@ -137,8 +140,8 @@ VisionSnap/
         ├── main.tsx                  # React DOM entry (StrictMode)
         ├── App.tsx                   # Root component (BrowserRouter + Routes)
         ├── index.css                 # Tailwind CSS entry (@import "tailwindcss")
-        ├── components/               # 7 reusable UI components
-        ├── pages/                    # 4 route-level page components (e.g. Character Recognizer)
+        ├── components/               # 8 reusable UI components
+        ├── pages/                    # 5 route-level page components (e.g. Character Recognizer, CIFAR-10)
         ├── services/                 # API communication layer (Axios)
         └── types/                    # TypeScript type definitions
 ```
@@ -151,6 +154,7 @@ VisionSnap/
 | `POST` | `/predict/image` | Image classification (multipart image upload) |
 | `POST` | `/predict/digit` | Recognize handwritten digit (multipart image upload) |
 | `POST` | `/predict/letter` | Recognize handwritten letter (multipart image upload) |
+| `POST` | `/predict/cifar` | CIFAR-10 object classification (multipart image upload) |
 
 ## 🌐 Environment Variables
 

@@ -15,3 +15,9 @@ export interface LetterResultType {
   confidence: number;
   top3: Array<{ letter: string; confidence: number }>;
 }
+
+export interface CifarResultType {
+  label: string;
+  confidence: number;
+  top3: Array<{ label: string; confidence: number }>;
+}

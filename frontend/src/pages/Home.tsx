@@ -62,7 +62,7 @@ export default function Home() {
             <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">What do you want to classify?</h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
             {/* Card 1 */}
             <Link to="/image" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
               <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
@@ -89,6 +89,20 @@ export default function Home() {
               <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-secondary transition-colors">Character Recognizer</h3>
               <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Custom CNN trained on MNIST to instantly recognize handwritten digits and letters.</p>
               <div className="font-label-md text-label-md text-secondary flex items-center gap-xs group-hover:gap-sm transition-all">Try Character Recognizer <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+            </Link>
+            
+            {/* Card 3 */}
+            <Link to="/cifar" className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg relative overflow-hidden group hover:-translate-y-1 transition-transform cursor-pointer block">
+              <div className="absolute top-0 left-0 w-full h-1 bg-warning"></div>
+              <div className="flex items-center justify-between mb-md">
+                <div className="w-12 h-12 bg-warning-container rounded-full flex items-center justify-center text-warning">
+                  <span className="material-symbols-outlined">grid_view</span>
+                </div>
+                <span className="bg-warning-container text-on-warning-container px-sm py-base rounded-full font-label-sm text-label-sm">10 Classes</span>
+              </div>
+              <h3 className="font-headline-md text-headline-md mb-xs group-hover:text-warning transition-colors">CIFAR-10 CNN</h3>
+              <p className="font-body-md text-body-md text-on-surface-variant mb-md">A custom VGG-Style CNN trained to identify 10 everyday objects.</p>
+              <div className="font-label-md text-label-md text-warning flex items-center gap-xs group-hover:gap-sm transition-all mt-auto pt-sm">Try CIFAR-10 CNN <span className="material-symbols-outlined text-[16px]">arrow_forward</span></div>
             </Link>
           </div>
         </div>

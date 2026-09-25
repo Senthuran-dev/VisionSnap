@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
+
 export const About = () => {
-  return (
     <main className="flex-grow pt-[96px] pb-0">
       {/* Header Section */}
       <section className="max-w-container-max mx-auto px-gutter pt-[80px] pb-[64px] text-center flex flex-col items-center">
@@ -91,10 +92,11 @@ export const About = () => {
                 <div className="text-on-surface font-body-sm font-medium">32x32 RGB</div>
               </div>
             </div>
-            {/* Coming Soon Overlay */}
-            <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center z-10">
-              <span className="bg-on-surface text-surface px-lg py-sm rounded-full font-label-md text-label-md font-semibold shadow-lg">Coming Soon</span>
-            </div>
+            {/* Coming Soon Overlay - Now Clickable */}
+            <Link to="/cifar" className="absolute inset-0 bg-white/0 hover:bg-white/10 transition-colors flex items-center justify-center z-10 cursor-pointer">
+              {/* Optional: we can remove the 'Coming Soon' text since it's live, but if we keep it, it should say 'Try Now' */}
+              <span className="bg-warning text-on-warning px-lg py-sm rounded-full font-label-md text-label-md font-semibold shadow-lg group-hover:scale-105 transition-transform">Live Now!</span>
+            </Link>
           </div>
         </div>
       </section>

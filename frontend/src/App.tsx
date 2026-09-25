@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import Home from './pages/Home';
 import { ImageClassifier } from './pages/ImageClassifier';
 import { DigitRecognizer } from './pages/DigitRecognizer';
+import { Cifar10 } from './pages/Cifar10';
 import { About } from './pages/About';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Route path='/' element={<Home />} />
         <Route path='/image' element={<ImageClassifier />} />
         <Route path='/digit' element={<DigitRecognizer />} />
+        <Route path='/cifar' element={<Cifar10 />} />
         <Route path='/about' element={<About />} />
       </Routes>
       <Footer />

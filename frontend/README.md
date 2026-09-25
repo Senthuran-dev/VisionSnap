@@ -20,8 +20,8 @@ This directory contains the user interface for the VisionSnap application. It is
 - **Material Design 3** inspired color system and typography
 - **Glassmorphic navbar** with backdrop blur and active link highlighting
 - **Responsive layout**  mobile, tablet, and desktop
-- **4 pages**: Home, Image Classifier, Character Recognizer, About
-- **7 reusable components**: Navbar, Footer, UploadZone, DrawingCanvas, ImageResult, DigitResult (handles characters), ConfidenceBar
+- **5 pages**: Home, Image Classifier, Character Recognizer, CIFAR-10 CNN, About
+- **8 reusable components**: Navbar, Footer, UploadZone, DrawingCanvas, ImageResult, DigitResult, Cifar10Result, ConfidenceBar
 - **Interactive canvas** with mouse and touch support for character drawing
 - **Drag-and-drop** image upload with file validation (type, size)
 
@@ -40,19 +40,21 @@ src/
 │   ├── DrawingCanvas.tsx     # HTML5 Canvas for digit drawing (mouse + touch)
 │   ├── ImageResult.tsx       # Image prediction display with confidence bars
 │   ├── DigitResult.tsx       # Character prediction with Top-3 breakdown
+│   ├── Cifar10Result.tsx     # CIFAR-10 prediction display
 │   └── ConfidenceBar.tsx     # Reusable animated progress bar
 │
 ├── pages/                    # Route-level page components
 │   ├── Home.tsx              # Landing page (hero, model cards, quick stats)
 │   ├── ImageClassifier.tsx   # Image upload + classification flow
 │   ├── DigitRecognizer.tsx   # Canvas drawing + character recognition flow
+│   ├── Cifar10.tsx           # CIFAR-10 upload + classification flow
 │   └── About.tsx             # Models, training pipeline, tech stack details
 │
 ├── services/                 # API communication layer
-│   └── api.ts                # Axios instance + classifyImage / classifyDigit / classifyLetter
+│   └── api.ts                # Axios instance + API calls (classifyImage, classifyDigit, classifyCifar, etc)
 │
 └── types/                    # TypeScript type definitions
-    └── index.ts              # ImageResultType, DigitResultType, LetterResultType interfaces
+    └── index.ts              # Result type interfaces (ImageResultType, CifarResultType, etc)
 ```
 
 ## 🚀 Development Setup

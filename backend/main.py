@@ -28,6 +28,11 @@ async def lifespan(app: FastAPI):
     models["emnist"] = tf.keras.models.load_model(
         MODEL_DIR / "emnist_model.keras"
     )
+    cifar_path = MODEL_DIR / "cifar10_model.keras"
+    if cifar_path.exists():
+        models["cifar"] = tf.keras.models.load_model(cifar_path)
+    else:
+        print("CIFAR-10 model not found. /predict/cifar will not work until training completes.")
     print("All models loaded")
     yield
     models.clear()
@@ -68,6 +73,13 @@ def preprocess_digit(image_bytes: bytes) -> np.ndarray:
     arr = np.expand_dims(arr, axis=0)   # batch dim  → (1,28,28)
     arr = np.expand_dims(arr, axis=-1)  # channel dim → (1,28,28,1)
     return arr
+
+def preprocess_cifar(image_bytes: bytes) -> np.ndarray:
+    """Resize to 32×32 RGB, normalize to [0, 1]."""
+    img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    img = img.resize((32, 32))
+    arr = np.array(img, dtype=np.float32) / 255.0
+    return np.expand_dims(arr, axis=0)   # (1, 32, 32, 3)
 
 # ── Routes ───────────────────────────────────────────────────────
 @app.get("/")
@@ -185,6 +197,49 @@ async def predict_letter(file: UploadFile = File(...)):
 
     return {
         "letter":     letter,
+        "confidence": round(conf * 100, 1),
+        "top3":       top3,
+    }
+
+class CifarPrediction(BaseModel):
+    label: str
+    confidence: float
+
+class CifarResponse(BaseModel):
+    label: str
+    confidence: float
+    top3: list[CifarPrediction]
+
+@app.post("/predict/cifar", response_model=CifarResponse)
+async def predict_cifar(file: UploadFile = File(...)):
+    if not file.content_type or not file.content_type.startswith("image/"):
+        raise HTTPException(400, "File must be an image")
+
+    raw_bytes = await file.read()
+    if len(raw_bytes) > 10 * 1024 * 1024:
+        raise HTTPException(400, "Image too large. Max 10 MB.")
+
+    try:
+        arr   = preprocess_cifar(raw_bytes)
+        preds = models["cifar"].predict(arr, verbose=0)[0]   # (10,)
+    except Exception:
+        raise HTTPException(500, "Internal Server Error during prediction")
+
+    cifar_classes = ['Airplane', 'Automobile', 'Bird', 'Cat', 'Deer', 
+                     'Dog', 'Frog', 'Horse', 'Ship', 'Truck']
+
+    class_idx = int(np.argmax(preds))
+    label = cifar_classes[class_idx]
+    conf  = float(preds[class_idx])
+
+    top3_idx = np.argsort(preds)[::-1][:3]
+    top3 = [
+        {"label": cifar_classes[int(i)], "confidence": round(float(preds[i]) * 100, 1)}
+        for i in top3_idx
+    ]
+
+    return {
+        "label":      label,
         "confidence": round(conf * 100, 1),
         "top3":       top3,
     }
