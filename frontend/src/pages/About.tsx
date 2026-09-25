@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 export const About = () => {
+  return (
     <main className="flex-grow pt-[96px] pb-0">
       {/* Header Section */}
       <section className="max-w-container-max mx-auto px-gutter pt-[80px] pb-[64px] text-center flex flex-col items-center">
