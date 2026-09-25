@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 
 export const About = () => {
   return (
@@ -92,6 +91,7 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">32x32 RGB</div>
               </div>
+            </div>
           </div>
         </div>
       </section>
