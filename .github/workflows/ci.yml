@@ -28,7 +28,7 @@ jobs:
           npm install
         
       - name: Lint
-        run: npm run lint
+        run: npx oxlint@latest
         
       - name: Build
         run: npm run build
