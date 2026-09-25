@@ -27,8 +27,11 @@ jobs:
           rm -rf package-lock.json node_modules
           npm install
         
+      - name: Setup oxlint
+        uses: oxc-project/setup-oxlint@v1
+        
       - name: Lint
-        run: npx --yes oxlint@latest
+        run: oxlint
         
       - name: Build
         run: npm run build
