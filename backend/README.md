@@ -104,3 +104,12 @@ ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
 2. Resize to 32 × 32 pixels
 3. Normalize to `[0, 1]` (float32)
 4. Expand dimensions → `(1, 32, 32, 3)`
+
+## 🔄 Retraining Models
+
+If you wish to retrain the EMNIST model from scratch, you will need the `tensorflow-datasets` package, which is not included in the default `requirements.txt` to keep the production environment lightweight. 
+
+```bash
+pip install tensorflow-datasets
+python train_emnist.py
+```

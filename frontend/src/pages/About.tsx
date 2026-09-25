@@ -20,7 +20,7 @@ export const About = () => {
       <section className="max-w-container-max mx-auto px-gutter py-xl">
         <div className="text-center mb-xl">
           <div className="font-label-md text-label-md text-primary mb-xs uppercase tracking-wider">OUR MODELS</div>
-          <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">Two classifiers, one app</h2>
+          <h2 className="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg">Three classifiers, one app</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
           {/* Card 1 */}
@@ -40,7 +40,7 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
                 <div className="text-on-surface font-body-sm font-medium">ImageNet</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
-                <div className="text-on-surface font-body-sm font-medium">~2.2M</div>
+                <div className="text-on-surface font-body-sm font-medium">~3.5M</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">224x224 RGB</div>
               </div>
@@ -64,7 +64,7 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
                 <div className="text-on-surface font-body-sm font-medium">MNIST &amp; EMNIST</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
-                <div className="text-on-surface font-body-sm font-medium">~225K</div>
+                <div className="text-on-surface font-body-sm font-medium whitespace-nowrap">225K (Digit) / 60K (Letter)</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">28x28 Grayscale</div>
               </div>
@@ -88,14 +88,13 @@ export const About = () => {
                 <div className="text-on-surface-variant font-label-sm">Dataset</div>
                 <div className="text-on-surface font-body-sm font-medium">CIFAR-10</div>
                 <div className="text-on-surface-variant font-label-sm">Parameters</div>
-                <div className="text-on-surface font-body-sm font-medium">TBD</div>
+                <div className="text-on-surface font-body-sm font-medium">~814K</div>
                 <div className="text-on-surface-variant font-label-sm">Input Size</div>
                 <div className="text-on-surface font-body-sm font-medium">32x32 RGB</div>
               </div>
             </div>
-            {/* Coming Soon Overlay - Now Clickable */}
-            <Link to="/cifar" className="absolute inset-0 bg-white/0 hover:bg-white/10 transition-colors flex items-center justify-center z-10 cursor-pointer">
-              {/* Optional: we can remove the 'Coming Soon' text since it's live, but if we keep it, it should say 'Try Now' */}
+            {/* Now Clickable Overlay */}
+            <Link to="/cifar" className="absolute inset-0 bg-white/0 hover:bg-white/10 transition-colors flex items-center justify-center z-10 cursor-pointer group">
               <span className="bg-warning text-on-warning px-lg py-sm rounded-full font-label-md text-label-md font-semibold shadow-lg group-hover:scale-105 transition-transform">Live Now!</span>
             </Link>
           </div>

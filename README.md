@@ -108,7 +108,6 @@ Open `http://localhost:5173` in your browser and start classifying!
 ```
 VisionSnap/
 ├── README.md                         # This file
-├── PROJECT_REPORT.md                 # Extended project documentation & report
 ├── Image_Recognition.ipynb           # Original Jupyter notebook (training pipeline)
 ├── .gitattributes                    # Git LFS tracking rules (*.keras)
 ├── .gitignore                        # Git ignore rules

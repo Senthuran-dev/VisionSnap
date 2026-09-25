@@ -2,7 +2,6 @@ import tensorflow as tf
 from tensorflow.keras import layers, models, callbacks
 from pathlib import Path
 import time
-import os
 
 # Ensure the models directory exists
 BASE_DIR = Path(__file__).resolve().parent

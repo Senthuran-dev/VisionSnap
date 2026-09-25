@@ -19,7 +19,7 @@ export const ImageResult = ({ result, onReset }: Props) => {
       <div className="flex flex-col md:flex-row gap-xl items-center mb-xl relative z-10">
         {/* Main Prediction */}
         <div className="flex-shrink-0 flex flex-col items-center justify-center bg-surface-bright border border-outline-variant rounded-xl p-lg min-w-[200px] shadow-sm">
-          <span className="font-display-sm text-[32px] leading-tight text-primary font-black drop-shadow-sm text-center capitalize">{result.label}</span>
+          <span className="text-[32px] leading-tight text-primary font-black drop-shadow-sm text-center capitalize">{result.label}</span>
           <span className="font-label-sm text-label-sm text-on-surface-variant mt-sm uppercase tracking-widest">Top Prediction</span>
         </div>
         
