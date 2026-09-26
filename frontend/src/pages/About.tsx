@@ -96,6 +96,42 @@ export const About = () => {
         </div>
       </section>
 
+      {/* Model Comparison Detailed Section */}
+      <section className="max-w-container-max mx-auto px-gutter pb-xl">
+        <div className="bg-surface-container rounded-xl border border-outline-variant p-lg md:p-xl text-left">
+          <h3 className="font-headline-md text-headline-md mb-lg">Model Architecture Comparison</h3>
+
+          <div className="space-y-lg">
+            <div>
+              <h4 className="font-label-md text-label-md text-primary mb-xs">1. The "Universal" Image Classifier (MobileNetV2)</h4>
+              <ul className="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-xs ml-sm">
+                <li><strong className="text-on-surface">How it was built (Methodology):</strong> Transfer Learning. It is not train this from scratch. Google trained it on 1.2 million images, and you just downloaded its pre-trained "brain" (weights).</li>
+                <li><strong className="text-on-surface">Architecture:</strong> Extremely complex and deep. It uses advanced techniques like "Inverted Residual Blocks" to be highly accurate but small enough to run on mobile phones.</li>
+                <li><strong className="text-on-surface">Input / Output:</strong> Takes in high-resolution 224x224 RGB (Color) images. It outputs probabilities for 1,000 different everyday objects (dogs, cars, coffee mugs, etc.).</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-label-md text-label-md text-secondary mb-xs">2. The CIFAR-10 CNN</h4>
+              <ul className="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-xs ml-sm">
+                <li><strong className="text-on-surface">How it was built (Methodology):</strong> Trained entirely from scratch. Started with a blank neural network and fed it 60,000 tiny images until it learned to recognize patterns.</li>
+                <li><strong className="text-on-surface">Architecture:</strong> A custom VGG-style Convolutional Neural Network (CNN). It is a classic, straightforward deep learning architecture where you stack Convolutional layers, Max Pooling layers, and Dropout layers.</li>
+                <li><strong className="text-on-surface">Input / Output:</strong> Takes in very tiny, pixelated 32x32 RGB (Color) images. It only knows how to classify exactly 10 specific objects (Airplane, Car, Bird, Cat, Deer, Dog, Frog, Horse, Ship, Truck).</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-label-md text-label-md text-warning mb-xs">3. The Character Recognizer (MNIST / EMNIST)</h4>
+              <ul className="list-disc list-inside font-body-sm text-body-sm text-on-surface-variant space-y-xs ml-sm">
+                <li><strong className="text-on-surface">How it was built (Methodology):</strong> Also trained entirely from scratch.</li>
+                <li><strong className="text-on-surface">Architecture:</strong> A Simple Custom CNN. Because recognizing digits is an easy task for AI, this model only needs 2 Convolutional layers to achieve 98.8% accuracy. It is the smallest and fastest model in your app (under 1 Megabyte!).</li>
+                <li><strong className="text-on-surface">Input / Output:</strong> Takes in 28x28 Grayscale images (no color, just black and white). It outputs probabilities for exactly 10 digits (0-9) or 26 letters (A-Z).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Training Pipeline Section */}
       <section className="max-w-container-max mx-auto px-gutter py-[72px]">
         <div className="text-center mb-xl">

@@ -47,6 +47,23 @@ Initially, deploying the full TensorFlow library (600MB+) to serve `.keras` mode
 - **Training Phase:** Always done using full TensorFlow (`.keras`) on a powerful machine to calculate gradients and update weights.
 - **Inference Phase:** Deployed using TensorFlow Lite (`.tflite`) on the web server, which only keeps the bare minimum math required to run predictions.
 
+### 🧠 Model Architecture Comparison
+
+#### 1. The "Universal" Image Classifier (MobileNetV2)
+- **How it was built (Methodology):** Transfer Learning. It is not train this from scratch. Google trained it on 1.2 million images, and you just downloaded its pre-trained "brain" (weights).
+- **Architecture:** Extremely complex and deep. It uses advanced techniques like "Inverted Residual Blocks" to be highly accurate but small enough to run on mobile phones.
+- **Input / Output:** Takes in high-resolution 224x224 RGB (Color) images. It outputs probabilities for 1,000 different everyday objects (dogs, cars, coffee mugs, etc.).
+
+#### 2. The CIFAR-10 CNN
+- **How it was built (Methodology):** Trained entirely from scratch. Started with a blank neural network and fed it 60,000 tiny images until it learned to recognize patterns.
+- **Architecture:** A custom VGG-style Convolutional Neural Network (CNN). It is a classic, straightforward deep learning architecture where you stack Convolutional layers, Max Pooling layers, and Dropout layers.
+- **Input / Output:** Takes in very tiny, pixelated 32x32 RGB (Color) images. It only knows how to classify exactly 10 specific objects (Airplane, Car, Bird, Cat, Deer, Dog, Frog, Horse, Ship, Truck).
+
+#### 3. The Character Recognizer (MNIST / EMNIST)
+- **How it was built (Methodology):** Also trained entirely from scratch.
+- **Architecture:** A Simple Custom CNN. Because recognizing digits is an easy task for AI, this model only needs 2 Convolutional layers to achieve 98.8% accuracy. It is the smallest and fastest model in your app (under 1 Megabyte!).
+- **Input / Output:** Takes in 28x28 Grayscale images (no color, just black and white). It outputs probabilities for exactly 10 digits (0-9) or 26 letters (A-Z).
+
 ## 🚀 Getting Started
 
 ### Prerequisites
