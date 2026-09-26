@@ -11,7 +11,7 @@ export const About = () => {
           Built with real ML, <span className="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">not magic</span>
         </h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
-          VisionSnap is designed for deployment on Google Cloud Run + Vercel, using production-grade deep learning models trained on real datasets. No gimmicks.
+          VisionSnap is designed for deployment on Render + Vercel, using production-grade deep learning models trained on real datasets. No gimmicks.
         </p>
       </section>
 
@@ -45,7 +45,7 @@ export const About = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Card 2 */}
           <div className="bg-surface rounded-xl border border-outline-variant relative overflow-hidden flex flex-col">
             <div className="h-[6px] w-full bg-secondary"></div>
@@ -69,7 +69,7 @@ export const About = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Card 3 */}
           <div className="bg-surface rounded-xl border border-outline-variant relative overflow-hidden flex flex-col">
             <div className="h-[6px] w-full bg-gradient-to-r from-warning to-on-warning-container"></div>
@@ -124,7 +124,7 @@ export const About = () => {
               <div className="text-center font-label-sm text-[11px] text-on-surface-variant">Test Set Metrics</div>
             </div>
             <div className="relative z-10 flex flex-col items-center w-[120px]">
-              <div className="w-full h-12 bg-secondary-fixed border-2 border-secondary rounded-full flex items-center justify-center font-label-md text-sm text-secondary shadow-sm mb-sm bg-white">Saved as .keras</div>
+              <div className="w-full h-12 bg-secondary-fixed border-2 border-secondary rounded-full flex items-center justify-center font-label-md text-sm text-secondary shadow-sm mb-sm bg-white">Saved as .tflite</div>
               <div className="text-center font-label-sm text-[11px] text-on-surface-variant">Model Export</div>
             </div>
             <div className="relative z-10 flex flex-col items-center w-[120px]">
@@ -152,7 +152,7 @@ export const About = () => {
               <div className="flex flex-wrap justify-center gap-sm">
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-primary text-[20px]">memory</span>
-                  <span className="font-label-md text-sm">TensorFlow</span>
+                  <span className="font-label-md text-sm">TensorFlow Lite</span>
                 </div>
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-primary text-[20px]">api</span>
@@ -164,7 +164,7 @@ export const About = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Frontend */}
             <div className="flex flex-col items-center">
               <h3 className="font-headline-md text-headline-md mb-md text-on-surface-variant">Frontend</h3>
@@ -183,14 +183,14 @@ export const About = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Deployment */}
             <div className="flex flex-col items-center">
               <h3 className="font-headline-md text-headline-md mb-md text-on-surface-variant">Deployment</h3>
               <div className="flex flex-wrap justify-center gap-sm">
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-on-surface text-[20px]">cloud</span>
-                  <span className="font-label-md text-sm">Google Cloud</span>
+                  <span className="font-label-md text-sm">Render</span>
                 </div>
                 <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2 flex items-center gap-2 shadow-sm">
                   <span className="material-symbols-outlined text-on-surface text-[20px]">dns</span>

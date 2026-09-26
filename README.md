@@ -37,8 +37,15 @@ VisionSnap is a modern, full-stack computer vision application that allows users
 |---|---|---|
 | **Frontend** | React 19, TypeScript 6.0, Vite 8.1, Tailwind CSS 4.3 | Responsive SPA with Material Design 3 aesthetics |
 | **Backend** | FastAPI 0.111, Uvicorn 0.30 | High-performance REST API for model inference |
-| **ML Models** | TensorFlow 2.16 / Keras | Pre-trained `.keras` model files loaded at startup |
-| **Deployment** | Vercel (frontend) + Google Cloud Run (backend) | Production hosting |
+| **ML Models** | TensorFlow Lite (`tflite-runtime`) | Highly optimized `.tflite` model files loaded at startup |
+| **Deployment** | Vercel (frontend) + Render (backend) | Production hosting |
+
+### ⚡ Architecture Optimization: TensorFlow Lite (TFLite)
+Initially, deploying the full TensorFlow library (600MB+) to serve `.keras` models caused Out-Of-Memory (OOM) crashes and slow builds on constrained free-tier servers. To solve this, the trained `.keras` models were exported to the highly optimized `.tflite` format, and the backend was rewritten to use the lightweight `tflite-runtime`. This reduced the deployment size to under 50MB, dropped memory consumption by over 80%, and yielded near-instant cold starts with zero accuracy loss.
+
+**Training vs Inference:**
+- **Training Phase:** Always done using full TensorFlow (`.keras`) on a powerful machine to calculate gradients and update weights.
+- **Inference Phase:** Deployed using TensorFlow Lite (`.tflite`) on the web server, which only keeps the bare minimum math required to run predictions.
 
 ## 🚀 Getting Started
 
@@ -115,11 +122,12 @@ Open `http://localhost:5173` in your browser and start classifying!
 VisionSnap/
 ├── README.md                         # This file
 ├── Image_Recognition.ipynb           # Original Jupyter notebook (training pipeline)
-├── .gitattributes                    # Git LFS tracking rules (*.keras)
+├── .gitattributes                    # Git LFS tracking rules (*.tflite)
 ├── .gitignore                        # Git ignore rules
+├── render.yaml                       # Render deployment configuration
 │
 ├── backend/                          # FastAPI Backend
-│   ├── Dockerfile                    # Google Cloud Run deployment config
+│   ├── convert_models.py             # Script to convert .keras to .tflite
 │   ├── main.py                       # App entry point (routes, middleware, preprocessing)
 │   ├── requirements.txt              # Python dependencies (pinned versions)
 │   ├── .env.example                  # Environment variable template

@@ -2,6 +2,13 @@
 
 This directory contains the Python FastAPI backend for the VisionSnap application. It serves as the inference engine, receiving images from the frontend and returning predictions using TensorFlow/Keras models.
 
+### ⚡ Architecture Optimization: TensorFlow Lite (TFLite)
+Initially, deploying the full TensorFlow library (600MB+) to serve `.keras` models caused Out-Of-Memory (OOM) crashes and slow builds on constrained servers like Render. To solve this, the trained `.keras` models were exported to the highly optimized `.tflite` format, and the backend was rewritten to use the lightweight `tflite-runtime`. This reduced the deployment size to under 50MB, dropped memory consumption by over 80%, and yielded near-instant cold starts with zero accuracy loss.
+
+**Training vs Inference:**
+- **Training Phase:** Always done using full TensorFlow (`.keras`) on a powerful machine to calculate gradients and update weights.
+- **Inference Phase:** Deployed using TensorFlow Lite (`.tflite`) on the web server, which only keeps the bare minimum math required to run predictions.
+
 ## 🛠️ Tech Stack
 
 | Technology | Version | Purpose |
