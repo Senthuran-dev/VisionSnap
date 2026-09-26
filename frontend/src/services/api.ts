@@ -32,3 +32,12 @@ export const classifyCifar = async (file: File): Promise<CifarResultType> => {
   const { data } = await api.post<CifarResultType>('/predict/cifar', fd);
   return data;
 };
+
+// Ping the server to wake it up from Render's free tier sleep
+export const pingServer = async () => {
+  try {
+    await api.get('/');
+  } catch (error) {
+    // Ignore errors for the ping
+  }
+};

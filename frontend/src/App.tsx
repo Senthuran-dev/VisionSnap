@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -6,8 +7,14 @@ import { ImageClassifier } from './pages/ImageClassifier';
 import { DigitRecognizer } from './pages/DigitRecognizer';
 import { Cifar10 } from './pages/Cifar10';
 import { About } from './pages/About';
+import { pingServer } from './services/api';
 
 function App() {
+  // Ping the backend on load to wake up the Render free tier
+  useEffect(() => {
+    pingServer();
+  }, []);
+
   return (
     <BrowserRouter>
       <Navbar />
